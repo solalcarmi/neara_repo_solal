@@ -3,6 +3,37 @@
   is_custom_class: false
   fields: [
     {
+      name: "veg~u_analytic_reports"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Report View Settings",
+          ui_properties_panel(key_column_size: "small",
+            ui_properties_row("Select View", model().u_select_analytics_report),  
+        //    ui_properties_row("Enchroachment", ui_input_check(model().u_veg_analytics_report_ench,"visualized")),
+        //    ui_properties_row("Fall-in", ui_input_check(model().u_veg_analytics_report_fir,"visualized")),
+        //    ui_properties_row("Fall-in w/o Enchroachment", ui_input_check(model().u_veg_analytics_report_fir_no_ench,"visualized")),
+          ),
+          model().u_analytics_report_activation,
+          if(
+            any(model().u_veg_analytics_report_ench.visualized,model().u_veg_analytics_report_fir.visualized,model().u_veg_analytics_report_fir_no_ench.visualized),
+              ui_panel("","Filters",
+              ui_properties_panel(key_column_size: "small",
+                ui_properties_row("District", model().u_filter_district_select),
+                ui_properties_row("Feeder", model().u_filter_feeder_select),
+                ui_properties_row("Voltage", model().u_filter_voltage_select),
+                ui_properties_row("Year", model().u_filter_year_select),
+        
+              ), 
+            )
+          )
+        )
+        '''
+    }
+    {
       name: "veg~u_custom_env"
       prominence: "normal"
       documentation: null
@@ -13,7 +44,7 @@
         ui_panel("Custom Environment",
           ui_properties_panel(key_column_size: "small",
             ui_properties_row( "Enable Custom Env", ui_input_switch(model(),"u_enable_custom_env")), 
-            ui_properties_row( "Wire Temperature", ui_input_slider(model(),"u_cust_env_temp_wire",min: unit_value(0,"celsius"),max: unit_value(180,"celsius"), step: unit_value(1,"deltaC"))),
+            ui_properties_row( "Wire Temperature", ui_input_slider(model(),"u_cust_env_temp_wire",min: unit_value(0,"fahrenheit"),max: unit_value(180,"fahrenheit"), step: unit_value(1,"deltaF"))),
             ui_properties_row( "Wind Pressure", ui_input_slider(model(),"u_cust_env_wind_pressure",min: 0Pa,max: 1000Pa, step: 5Pa)),
             ui_properties_row( "Wind Direction", ui_input_slider(model(),"u_cust_env_wind_direction",min: 0, max: 360, step: 1)),
             ui_properties_row( "Show Wind", ui_input_check(model(),"u_show_wind_direction")),
@@ -23,18 +54,23 @@
         '''
     }
     {
-      name: "veg~u_encroachment_diagram"
+      name: "veg~u_encroachment_bodies"
       prominence: "normal"
       documentation: null
-      visibility: "public"
+      visibility: "module"
       type: "formula"
       formula:
         '''
-        ui_panel("",
-           ui_input_switch(model(),"u_show_encroachment_diagram",label: "Show encroachment diagram"),
-           if(model().u_show_encroachment_diagram,
-             ui_image(u_image_veg_encroach_diagram, width:500, height:500)
-          ),
+        ui_panel("Encroachment Bodies",
+          ui_properties_panel(key_column_size: "medium",
+         
+          ui_properties_row("Clearance zones",ui_input_check(model(),"u_show_encroachment_bodies")), 
+          
+          if(
+           model().u_show_encroachment_bodies,
+           model().u_select_encroachment_key_body
+           )   
+         )
         )
         '''
     }
@@ -48,41 +84,14 @@
         '''
         ui_panel("Encroachment Measurements",
           ui_properties_panel(key_column_size: "medium",
-          
-          ui_properties_row("Only gis spans",ui_input_check(model(),"u_show_pc_for_only_gis_spans")),
-          ui_properties_row("Encroachment Measurements",ui_input_check(model(),"u_show_encroachment_measurements")), 
+            ui_properties_row("Encroachment Measurements",ui_input_check(model(),"u_show_encroachment_measurements")), 
           
           if(
            model().u_show_encroachment_measurements,
            model().u_select_encroachment_key_measurement
-           ),
-          
-             ui_properties_row("Buffer Measurements",ui_input_check(model(),"u_show_buffer_measurements")) ,
-          
-          if(
-           model().u_show_buffer_measurements,
-           model().u_select_buffer_key_measurement
-           ),
-          
+           ), 
            
          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_image_veg_encroach_diagram"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        make_image(
-          get_data_source_url(
-            data_source_id: "edsAiYh08IZCrb",
-            path: "/powercor_veg_defect_diagram.png"
-          ),
-          "Veg Encroach. Diamgram"
         )
         '''
     }
@@ -94,31 +103,40 @@
       type: "formula"
       formula:
         '''
-        ui_panel("Point Cloud Colouring",
+        ui_panel("Model View Settings",
          
-          ui_properties_panel(key_column_size: "medium",
-            ui_properties_row("Only gis spans",ui_input_check(model(),"u_show_pc_for_only_gis_spans")), 
-            ui_properties_row("Colour encroachment points",ui_input_check(model(),"u_show_veg_pc_colouring_encroachments")), 
-        
+          ui_properties_panel(key_column_size: "large",
+            ui_properties_row("Fall in arcs",ui_input_check(model(),"u_show_fall_in_arcs")), 
+            ui_properties_row("Color veg encroachments",ui_input_check(model(),"u_show_veg_pc_colouring_encroachments")), 
            if(
              model().u_show_veg_pc_colouring_encroachments,
              model().u_select_encroachment_key_pc_colour
              ),
-        
-               ui_properties_row("Colour buffer points",ui_input_check(model(),"u_show_veg_pc_colouring_buffer")) ,
-        
-           if(
-             model().u_show_veg_pc_colouring_buffer,
-             model().u_select_buffer_key_pc_colour
-             ),
-        
-          ),
+          
+            ui_properties_row("Encroachment Measurements",ui_input_check(model(),"u_show_encroachment_measurements")),
+            if(
+             model().u_show_encroachment_measurements,
+             model().u_select_encroachment_key_measurement
+             ), 
+          
+            ui_properties_row("Clearance zones",ui_input_check(model(),"u_show_encroachment_bodies")),
+            
+            if(
+              and(len(model().u_selected_spans) = 1,model().u_show_encroachment_bodies),
+              model().u_select_encroachment_key_body,
+              and(len(model().u_selected_spans) <> 1,model().u_show_encroachment_bodies),
+              ui_panel("","⚠️ select single span in perspective view to visualise encroachment zone"),
+            )  
+          )
+        )
+        /*
+        /*
           "Unselected Vegetation Points",
           ui_mixed(
             ui_button("Show", do(model().u_point_cloud_layer_veg[].u_action_show)), " ",
             ui_button("Hide", do(model().u_point_cloud_layer_veg[].u_action_hide), mode: "secondary")    
             )
-        )
+        */
         '''
     }
     {
@@ -152,7 +170,10 @@
             len(model().u_selected_spans) <> 1,
             ui_panel("","Select single span to view details"),
             
-            model().u_selected_span.u_ui_span_clearance_details
+            ui_panel("",
+            model().u_selected_span.u_ui_span_clearance_details,
+        //    u_encroachment_bodies,
+            ),
         
           )
         )
@@ -169,16 +190,16 @@
         ui_tabs(
             ui_tab("Veg Encroachments",
             ui_panel("",
-              u_point_cloud_colouring,
-              u_encroachment_measurements,
-              u_selected_span_details,
-              u_encroachment_diagram,
+              u_view_settings,
+        //      u_encroachment_measurements,
+        //      u_selected_span_details,
+        //      u_selected_span_details,
+              u_analytic_reports,
+              
             )),
               ui_tab("Veg Engineering",
                 u_user_panel_eng
-              
-              
-            
+                       
           )
         )
         '''
@@ -193,8 +214,46 @@
         '''
         ui_panel("",
           u_custom_env,
-          u_rate_span,
+        //  u_rate_span,
           u_wind_sweep_body,
+        )
+        '''
+    }
+    {
+      name: "veg~u_view_settings"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("View Settings",
+         
+          ui_properties_panel(key_column_size: "large",
+            ui_properties_row("Color veg encroachments",ui_input_check(model(),"u_show_veg_pc_colouring_encroachments")), 
+           if(
+             model().u_show_veg_pc_colouring_encroachments,
+             model().u_select_encroachment_key_pc_colour
+             ),
+          
+            ui_properties_row("Encroachment Measurements",ui_input_check(model(),"u_show_encroachment_measurements")),
+            if(
+             model().u_show_encroachment_measurements,
+             model().u_select_encroachment_key_measurement
+             ), 
+          
+            ui_properties_row("Clearance zones",ui_input_check(model(),"u_show_encroachment_bodies")),
+            
+            if(
+              and(len(model().u_selected_spans) = 1,model().u_show_encroachment_bodies),
+              model().u_select_encroachment_key_body,
+              and(len(model().u_selected_spans) <> 1,model().u_show_encroachment_bodies),
+              ui_panel("","⚠️ select single span in perspective view to visualise encroachment zone"),
+            ),
+            
+            ui_properties_row("Fall in arcs",ui_input_check(model(),"u_show_fall_in_arcs")), 
+              
+          )
         )
         '''
     }
@@ -208,9 +267,9 @@
         '''
         ui_panel("Sweep Body",
           ui_properties_panel(key_column_size: "small",
-            ui_properties_row("Show Wind Sweep",ui_input_check(model(),"u_show_wind_sweep_body")),
+            ui_properties_row("Enable Wind Sweep",ui_input_switch(model(),"u_show_wind_sweep_body")),
           
-            ui_properties_row("Temperature",ui_input_slider(model(),"u_temperature",min: unit_value(0,"celsius"),max: unit_value(150,"celsius"), step: unit_value(1,"deltaC"))),
+            ui_properties_row("Temperature",ui_input_slider(model(),"u_temperature",min: unit_value(0,"fahrenheit"),max: unit_value(120,"fahrenheit"), step: unit_value(1,"deltaF"))),
             ui_properties_row("Wind Pressure",ui_input_slider(model(),"u_wind_pressure",min: 0Pa,max: 1000Pa, step: 5Pa))
           )
         )

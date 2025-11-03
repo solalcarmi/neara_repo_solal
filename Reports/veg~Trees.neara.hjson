@@ -1,6 +1,6 @@
 {
-  id: "9a985ccb346713b4cdb654c"
-  title: "veg~Trees"
+  id: "139b55c3d6a049fb60ddd19d"
+  title: "veg~trees"
   description: null
   root: "Model"
   favorite: false
@@ -10,7 +10,7 @@
     query: {
       queries: [
         {
-          collection: "veg~u_trees"
+          collection: "dt_trees"
           filter: {
             conditions: []
             bounds_filter: "none"
@@ -26,13 +26,13 @@
     }
     fields: [
       {
-        name: "tree_id"
-        title: "Tree Id"
+        name: "self"
+        title: "Self"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 100
+        width_px: 163
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -46,16 +46,16 @@
         }
       }
       {
-        name: "nearest_bay_dist"
-        title: "Nearest Bay Dist"
+        name: "energuate_vm~u_tree_display_on_panel"
+        title: "Tree Display On Panel"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 100
+        width_px: 163
         quicksearch: false
         search_option: "none"
-        show_spatial: false
+        show_spatial: true
         grouped: false
         colored: false
         color_map: {
@@ -66,16 +66,16 @@
         }
       }
       {
-        name: "delivery_block"
-        title: "Delivery Block"
+        name: "energuate_vm~u_tree_points_to_cut_display"
+        title: "Tree Points To Cut Display"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 100
+        width_px: 163
         quicksearch: false
         search_option: "none"
-        show_spatial: false
+        show_spatial: true
         grouped: false
         colored: false
         color_map: {
@@ -86,13 +86,13 @@
         }
       }
       {
-        name: "depot"
-        title: "Depot"
+        name: "energuate_vm~u_is_there_fall_in_risk"
+        title: "Is There Fall In Risk"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 100
+        width_px: 163
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -106,293 +106,13 @@
         }
       }
       {
-        name: "bushfire_category"
-        title: "Bushfire Category"
+        name: "energuate_vm~u_fall_in_risk"
+        title: "Fall In Risk"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 119
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "tree_loc.y"
-        title: "Tree Loc Y"
-        unit: null
-        decimal_places: 4
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "tree_loc.x"
-        title: "Tree Loc X"
-        unit: null
-        decimal_places: 4
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "encroachment_key"
-        title: "Encroachment Key"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 125
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "a1_points.num_points"
-        title: "A1 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "a2_points.num_points"
-        title: "A2 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "a3_points.num_points"
-        title: "A3 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "a4_points.num_points"
-        title: "A4 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c1_points.num_points"
-        title: "C1 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c2_points.num_points"
-        title: "C2 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c3_points.num_points"
-        title: "C3 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c4_points.num_points"
-        title: "C4 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c5_points.num_points"
-        title: "C5 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c6_points.num_points"
-        title: "C6 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "c7_points.num_points"
-        title: "C7 Points Num Points"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 100
+        width_px: 163
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -414,16 +134,16 @@
   }
   viz_config: {
     visualizing: false
-    visualizing_quick_toggle: false
+    visualizing_quick_toggle: true
     visualizing_pinned: false
     color3d_objects: false
     visualize_on_world_terrain: false
     world_geom_source: false
     elevation_geom_source: null
     default_color: {
-      r: 1
-      g: 0
-      b: 0
+      r: 0.25098039215686274
+      g: 0.25098039215686274
+      b: 1
       a: 1
     }
     threshold: 5
@@ -431,8 +151,8 @@
     overlay_max_zoom: 23
     interactive_terrain_visualization: false
   }
-  local_mode: true
-  global_enabled: false
+  local_mode: false
+  global_enabled: true
   global_search_enabled: false
   properties: {}
 }

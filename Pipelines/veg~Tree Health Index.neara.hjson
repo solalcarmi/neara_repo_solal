@@ -1,0 +1,165 @@
+{
+  id: "de9821d8f7e745176b3bd37d"
+  key: "veg~Tree Health Index"
+  name_prefix: "Veg/"
+  variables: [
+    {
+      name: "NETWORK_MODEL"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "model"
+        }
+      }
+      value: "dNKHFLxsSeZR"
+      featured: true
+    }
+    {
+      name: "POINTCLOUD"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "point_cloud"
+        }
+      }
+      value: "dDfYFWEIAYcb"
+      featured: true
+    }
+    {
+      name: "TREE_SEG"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dA38dHKqiCWx"
+      featured: true
+    }
+    {
+      name: "DATASET_KEY"
+      title: ""
+      type: {
+        kind: "text"
+        text: {}
+      }
+      value: "Tree Satellite Data"
+      featured: true
+    }
+  ]
+  stages: [
+    {
+      action: "process"
+      title: "Veg Reports"
+      explicit_dataset_id: ""
+      match_by_name: true
+      dataset_name_suffix: "Reports/%DATASET_KEY%"
+      dataset_type: "analytics"
+      text_config:
+        '''
+        {
+          "simulationType": "REPORT",
+          "templateDesignId": "%PROJECT_ID%",
+          "datasets": [
+            {
+              "datasetId": "%TREE_SEG%",
+              "gridGeometrySource": true,
+              "gridDataSource": true,
+              "config": {
+                "type": "gis"
+              }
+            }
+          ],
+          "reports": [
+            {
+              "reportName": "veg~Tree Satellite Data"
+            }
+          ],
+          "pointcloudDensities": {
+            "ground": 0,
+            "ground2": -1,
+            "water": -1,
+            "road": -1,
+            "veg": 2,
+            "building": -1,
+            "fence": -1,
+            "vehicle": -1,
+            "electrical": -1,
+            "railway": -1,
+            "pipeline": -1,
+            "special": -1,
+            "noise": -1,
+            "stays": -1,
+            "tower": -1,
+            "structure": 2,
+            "cond": 2
+          },
+          "pointCloudLoadConfig": {
+            "coverCell": false,
+            "coverModel": false
+          },
+          "geoGridConfig": {
+            "cellMinSize": 1000,
+            "cellMaxSize": 5000,
+            "cellMaxObjectCount": 1200
+          },
+          "geoDataLoadConfig": {
+            "coverCell": true,
+            "coverModel": false
+          }
+        }
+        '''
+      dataset_key: ""
+      enabled: true
+      sync_source: ""
+      sync_destination: ""
+      instructions: ""
+      config: null
+      source_preset_id: null
+      shared_with: "super_admin"
+    }
+  ]
+  cell_filter: {
+    enabled: false
+    filter: {
+      type: "geometry"
+      geometry: {
+        geometries: [
+          {
+            type: "polygon"
+            polygon: {
+              coordinates: [
+                [
+                  [
+                    -102.78929112725284
+                    32.20777208125872
+                  ]
+                  [
+                    -102.78105138115909
+                    31.870177708911076
+                  ]
+                  [
+                    -102.34434483819034
+                    31.881839598471995
+                  ]
+                  [
+                    -102.35807774834659
+                    32.200799992903995
+                  ]
+                  [
+                    -102.78929112725284
+                    32.20777208125872
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+  type: "custom"
+}

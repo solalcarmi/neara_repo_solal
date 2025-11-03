@@ -39,7 +39,7 @@
       formula:
         '''
         if(
-          combine_points(list(span.u_veg_environment.u_vp1_points,span.u_veg_environment.u_vp2_points)).num_points > 0, //,span.u_veg_environment.u_vp2_points)),  
+          combine_points(list(span.u_veg_environment.u_p1_points,span.u_veg_environment.u_p2_points)).num_points > 0, //,span.u_veg_environment.u_vp2_points)),  
           //only evaluate if there is close veg. Add vp2_points as required 
           rate_span(
             simulate(span,environment:base_env),

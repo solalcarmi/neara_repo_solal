@@ -137,7 +137,7 @@
         '''
     }
     {
-      name: "dist_to_vp1"
+      name: "dist_to_p1"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -151,7 +151,7 @@
         '''
     }
     {
-      name: "dist_to_vp2"
+      name: "dist_to_p2"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -165,7 +165,7 @@
         '''
     }
     {
-      name: "dist_to_vp3"
+      name: "dist_to_p3"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -187,9 +187,9 @@
       formula:
         '''
         if(
-          intersect_points(points_a,span.u_veg_environment.u_vp1_points).num_points > 0, "VP1",
-          intersect_points(points_a,span.u_veg_environment.u_vp2_points).num_points > 0, "VP2",
-          intersect_points(points_a,span.u_veg_environment.u_vp3_points).num_points > 0, "VP3",
+          intersect_points(points_a,span.u_veg_environment.u_p1_points).num_points > 0, "VP1",
+          intersect_points(points_a,span.u_veg_environment.u_p2_points).num_points > 0, "VP2",
+          intersect_points(points_a,span.u_veg_environment.u_p3_points).num_points > 0, "VP3",
           intersect_points(points_a,span.u_veg_environment.u_buffer1_points).num_points > 0, "Buffer1",
           intersect_points(points_a,span.u_veg_environment.u_buffer2_points).num_points > 0, "Buffer2",
           intersect_points(points_a,span.u_veg_environment.u_buffer3_points).num_points > 0, "Buffer3",
@@ -207,9 +207,9 @@
       formula:
         '''
         if(
-          intersect_points(points_b,span.u_veg_environment.u_vp1_points).num_points > 0, "VP1",
-          intersect_points(points_b,span.u_veg_environment.u_vp2_points).num_points > 0, "VP2",
-          intersect_points(points_b,span.u_veg_environment.u_vp3_points).num_points > 0, "VP3",
+          intersect_points(points_b,span.u_veg_environment.u_p1_points).num_points > 0, "VP1",
+          intersect_points(points_b,span.u_veg_environment.u_p2_points).num_points > 0, "VP2",
+          intersect_points(points_b,span.u_veg_environment.u_p3_points).num_points > 0, "VP3",
           intersect_points(points_b,span.u_veg_environment.u_buffer1_points).num_points > 0, "Buffer1",
           intersect_points(points_b,span.u_veg_environment.u_buffer2_points).num_points > 0, "Buffer2",
           intersect_points(points_b,span.u_veg_environment.u_buffer3_points).num_points > 0, "Buffer3",
@@ -227,7 +227,7 @@
       formula:
         '''
         let(
-          encroach_prio: map("VP1", 6, "VP2", 5, "VP3", 4, "Budffer1", 3, "Budffer2", 2, "Budffer3", 1),
+          encroach_prio: map("P1", 6, "P2", 5, "P3", 4, "Budffer1", 3, "Budffer2", 2, "Budffer3", 1),
         
           if(
             and(encroachment_a = null, encroachment_b = null), null,
@@ -308,8 +308,8 @@
           dist_mm: dist_to_buffer1 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            or(encroachment_a = "VP2",encroachment_a = "VP3",encroachment_a = "Buffer1"), 0,
-            and(change_rate,dist_to_vp3,dist_delta > 0m), //evaluate only for grow-in veg
+            or(encroachment_a = "P2",encroachment_a = "P3",encroachment_a = "Buffer1"), 0,
+            and(change_rate,dist_to_p3,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )
@@ -328,8 +328,8 @@
           dist_mm: dist_to_buffer2 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            or(encroachment_a = "VP2",encroachment_a = "VP3",encroachment_a = "Buffer1",encroachment_a = "Buffer2"), 0,
-            and(change_rate,dist_to_vp3,dist_delta > 0m), //evaluate only for grow-in veg
+            or(encroachment_a = "P2",encroachment_a = "P3",encroachment_a = "Buffer1",encroachment_a = "Buffer2"), 0,
+            and(change_rate,dist_to_p3,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )
@@ -348,8 +348,8 @@
           dist_mm: dist_to_buffer3 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            or(encroachment_a = "VP2",encroachment_a = "VP3",encroachment_a = "Buffer1",encroachment_a = "Buffer2",encroachment_a = "Buffer3"), 0,
-            and(change_rate,dist_to_vp3,dist_delta > 0m), //evaluate only for grow-in veg
+            or(encroachment_a = "P2",encroachment_a = "P3",encroachment_a = "Buffer1",encroachment_a = "Buffer2",encroachment_a = "Buffer3"), 0,
+            and(change_rate,dist_to_p3,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )
@@ -357,7 +357,7 @@
         '''
     }
     {
-      name: "time_to_vp1"
+      name: "time_to_p1"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -365,11 +365,11 @@
       formula:
         '''
         let(
-          dist_mm: dist_to_vp1 / (1mm), // mm
+          dist_mm: dist_to_p1 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            encroachment_a = "VP1", 0,
-            and(change_rate,dist_to_vp1,dist_delta > 0m), //evaluate only for grow-in veg
+            encroachment_a = "P1", 0,
+            and(change_rate,dist_to_p1,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )
@@ -377,7 +377,7 @@
         '''
     }
     {
-      name: "time_to_vp2"
+      name: "time_to_p2"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -385,11 +385,11 @@
       formula:
         '''
         let(
-          dist_mm: dist_to_vp2 / (1mm), // mm
+          dist_mm: dist_to_p2 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            encroachment_a = "VP2", 0,
-            and(change_rate,dist_to_vp2,dist_delta > 0m), //evaluate only for grow-in veg
+            encroachment_a = "P2", 0,
+            and(change_rate,dist_to_p2,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )
@@ -397,7 +397,7 @@
         '''
     }
     {
-      name: "time_to_vp3"
+      name: "time_to_p3"
       prominence: "normal"
       documentation: null
       visibility: "public"
@@ -405,11 +405,11 @@
       formula:
         '''
         let(
-          dist_mm: dist_to_vp3 / (1mm), // mm
+          dist_mm: dist_to_p3 / (1mm), // mm
           change_rate: change_rate, //mm/day
           if(
-            or(encroachment_a = "VP2",encroachment_a = "VP3"), 0,
-            and(change_rate,dist_to_vp3,dist_delta > 0m), //evaluate only for grow-in veg
+            or(encroachment_a = "P2",encroachment_a = "P3"), 0,
+            and(change_rate,dist_to_p3,dist_delta > 0m), //evaluate only for grow-in veg
             
             round(dist_mm / change_rate)
           )

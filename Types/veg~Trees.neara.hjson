@@ -3,281 +3,14 @@
   is_custom_class: true
   fields: [
     {
-      name: "a1_points"
+      name: "affected_tree_height"
       prominence: "normal"
       documentation: null
       visibility: "module"
       type: "formula"
       formula:
         '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_a1_points),
-            label: "A1",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "a2_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_a2_points),
-            label: "A2",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "a3_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_a3_points),
-            label: "A3",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "a4_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_a4_points),
-            label: "A4",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "bushfire_category"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        filter(
-          model().dt_bfpl20250331[].d_category,
-          geo_intersect(model().dt_bfpl20250331[].geometry,geo_point(centroid))
-        )
-        '''
-    }
-    {
-      name: "c1_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c1_points),
-            label: "C1",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c2_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c2_points),
-            label: "C2",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c3_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c3_points),
-            label: "C3",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c4_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c4_points),
-            label: "C4",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c5_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c5_points),
-            label: "C5",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c6_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c6_points),
-            label: "C6",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
-        '''
-    }
-    {
-      name: "c7_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        if(
-          and(nearby_bays,points.num_points > 0),
-          let(  
-            bay_points: combine_points(nearby_bays[].Spans[].u_veg_environment[].u_c7_points),
-            label: "C7",
-            if(bay_points.num_points > 0,
-            
-              let(
-                veg_points: intersect_points(bay_points,points,label),
-                if(veg_points.num_points > 0,veg_points)
-              )
-            )
-          ) 
-        )
+        top_tree_point.z - get_terrain_height(top_tree_point)
         '''
     }
     {
@@ -289,56 +22,20 @@
       formula: "get_centroid(tree.geometry)"
     }
     {
-      name: "delivery_block"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        filter(
-          model().dt_area_blocks[].delblockid,
-          geo_intersect(model().dt_area_blocks[].geometry,geo_point(centroid))
-        )
-        '''
-    }
-    {
-      name: "depot"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        filter(
-          model().dt_veg_depots[].name,
-          geo_intersect(model().dt_veg_depots[].geometry,geo_point(centroid))
-        )
-        '''
-    }
-    {
       name: "encroachment_key"
       prominence: "normal"
       documentation: null
       visibility: "public"
       type: "formula"
-      formula:
-        '''
-        if(
-          a1_points.num_points > 0, "A1",
-          a2_points.num_points > 0, "A2",
-          a3_points.num_points > 0, "A3",
-          a4_points.num_points > 0, "A4",
-        
-          c1_points.num_points > 0, "C1",
-          c2_points.num_points > 0, "C2",
-          c3_points.num_points > 0, "C3",
-          c4_points.num_points > 0, "C4",
-          c5_points.num_points > 0, "C5",
-          c6_points.num_points > 0, "C6",
-          c7_points.num_points > 0, "C7",
-        )
-        '''
+      formula: "prune_zone_key"
+    }
+    {
+      name: "fir_tree"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "any(nearby_bays[].u_gis_spans[].u_fir_trees[].tree = self)"
     }
     {
       name: "geom"
@@ -347,6 +44,25 @@
       visibility: "module"
       type: "formula"
       formula: "tree.geometry"
+    }
+    {
+      name: "has_nearby_bay"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "len(nearby_bays) > 0"
+    }
+    {
+      name: "health_index"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        tree_satellite_record.tree_health_index_key&""
+        '''
     }
     {
       name: "nearby_bays"
@@ -359,7 +75,7 @@
         geo_query(
           model().SpanStacks,
           geom,
-          10m
+          50ft
         )
         '''
     }
@@ -383,9 +99,105 @@
           geo_query_details(
             model().SpanStacks,
             geom,
-            10m
+            50ft,
           )
         ,0).distance
+        '''
+    }
+    {
+      name: "p1_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          and(nearby_bays,points.num_points > 0),
+          let(  
+            bay_points: combine_points(nearby_bays[].u_gis_spans[].u_veg_environment[].u_p1_points),
+            label: "veg_p1",
+            
+            if(bay_points.num_points > 0,    
+              let(
+                veg_points: intersect_points(bay_points,points,label),
+                if(veg_points.num_points > 0,veg_points)
+              )
+            )
+          ) 
+        )
+        '''
+    }
+    {
+      name: "p2_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          and(nearby_bays,points.num_points > 0),
+          let(  
+            bay_points: combine_points(nearby_bays[].u_gis_spans[].u_veg_environment[].u_p2_points),
+            label: "veg_p2",
+            
+            if(bay_points.num_points > 0,    
+              let(
+                veg_points: intersect_points(bay_points,points,label),
+                if(veg_points.num_points > 0,veg_points)
+              )
+            )
+          ) 
+        )
+        '''
+    }
+    {
+      name: "p3_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          and(nearby_bays,points.num_points > 0),
+          let(  
+            bay_points: combine_points(nearby_bays[].u_gis_spans[].u_veg_environment[].u_p3_points),
+            label: "veg_p3",
+            
+            if(bay_points.num_points > 0,    
+              let(
+                veg_points: intersect_points(bay_points,points,label),
+                if(veg_points.num_points > 0,veg_points)
+              )
+            )
+          ) 
+        )
+        '''
+    }
+    {
+      name: "p4_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          and(nearby_bays,points.num_points > 0),
+          let(  
+            bay_points: combine_points(nearby_bays[].u_gis_spans[].u_veg_environment[].u_p4_points),
+            label: "veg_p4",
+            if(bay_points.num_points > 0,
+            
+              let(
+                veg_points: intersect_points(bay_points,points,label),
+                if(veg_points.num_points > 0,veg_points)
+              )
+            )
+          ) 
+        )
         '''
     }
     {
@@ -400,45 +212,18 @@
         '''
     }
     {
-      name: "points_partitioned_by_class"
+      name: "prune_zone_key"
       prominence: "normal"
       documentation: null
-      visibility: "module"
+      visibility: "public"
       type: "formula"
       formula:
         '''
-        broadcast(
-          point: partition_points(points,by_classification: true),
-          if(point.num_points > 0,
-        
-            make_immutable_record(
-              "TreePointsParitioned",
-              tree: not_null(self),
-              points: not_null(point)
-            )
-          )
-        )
-        '''
-    }
-    {
-      name: "points_partitioned_by_dataset"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        broadcast(
-          point: partition_points(points,by_constituent_dataset: true),
-          
-          if(point.num_points > 0,
-        
-            make_immutable_record(
-              "TreePointsParitioned",
-              tree: not_null(self),
-              points: not_null(point)
-            )
-          )
+        if(
+          p1_points.num_points > 0, "P1",
+          p2_points.num_points > 0, "P2",
+          p3_points.num_points > 0, "P3",
+          p4_points.num_points > 0, "P4",
         )
         '''
     }
@@ -451,12 +236,28 @@
       formula: "tree.veg_item"
     }
     {
+      name: "top_tree_point"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: "get_highest_point(points)"
+    }
+    {
       name: "tree"
       prominence: "normal"
       documentation: null
       visibility: "module"
       type: "formula"
       formula: "index(model().dt_trees,-1)"
+    }
+    {
+      name: "tree_base"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: "vec3(vec2(top_tree_point), top_tree_point.z - affected_tree_height)"
     }
     {
       name: "tree_height"
@@ -494,6 +295,20 @@
           centroid,
           from_srid: model().srid,
           to_srid: "4326"
+        )
+        '''
+    }
+    {
+      name: "tree_satellite_record"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        find(
+          model().dt_tree_satellite,
+          geo_intersect(model().dt_tree_satellite[].geometry,geom)
         )
         '''
     }

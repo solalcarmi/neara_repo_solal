@@ -1,0 +1,15 @@
+{
+  id: "829ab2d5a099b1757144aa"
+  key: "veg~service_centers"
+  token: "l"
+  type: "ebfe283a1722a995e5368bd0"
+  type_key: "veg~ServiceCenters"
+  data:
+    '''
+    service_center
+    BIG
+    MDL
+    ODE
+    STN
+    '''
+}

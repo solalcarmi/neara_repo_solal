@@ -12,7 +12,7 @@
         '''
         exclude_points(
           categorize_volume(u_volume_buffer1,"veg_b1","veg"),
-          combine_points(list(span.u_points_cvv,u_vp_points)),
+          combine_points(list(span.u_points_cvv,u_p_points)),
           "veg_b1"
         )
         '''
@@ -27,7 +27,7 @@
         '''
         exclude_points(
           categorize_volume(u_volume_buffer2,"veg_b2","veg"),
-          combine_points(list(span.u_points_cvv,u_vp_points,u_buffer1_points)),
+          combine_points(list(span.u_points_cvv,u_p_points,u_buffer1_points)),
           "veg_b2"
         )
         '''
@@ -42,7 +42,7 @@
         '''
         exclude_points(
           categorize_volume(u_volume_buffer3,"veg_b3","veg"),
-          combine_points(list(span.u_points_cvv,u_vp_points,u_buffer1_points,u_buffer2_points)),
+          combine_points(list(span.u_points_cvv,u_p_points,u_buffer1_points,u_buffer2_points)),
           "veg_b3"
         )
         '''
@@ -59,6 +59,22 @@
         '''
     }
     {
+      name: "veg~u_encroachment_key"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          u_p1_points.num_points > 0, "P1",
+          u_p2_points.num_points > 0, "P2",
+          u_p3_points.num_points > 0, "P3",
+          u_p4_points.num_points > 0, "P4",
+        )
+        '''
+    }
+    {
       name: "veg~u_encroachment_location"
       prominence: "normal"
       documentation: null
@@ -70,6 +86,24 @@
           vec2(u_veg_dist.end),
           from_srid: model().srid,
           to_srid: "4326"
+        )
+        '''
+    }
+    {
+      name: "veg~u_encroachment_prio"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          u_encroachment_key,
+          
+          find(
+            model().encroachment_classification[].priority,
+            model().encroachment_classification[].encroachment_key = u_encroachment_key
+          )
         )
         '''
     }
@@ -91,6 +125,169 @@
           "middle 2/3rd"
         )
         '''
+    }
+    {
+      name: "veg~u_p1_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          radius: span.u_required_clearance*0.25,
+          color: find(model().encroachment_classification[].color,model().encroachment_classification[].encroachment_key = "P1"),
+          
+          make_radial_body(Cables,radius: radius,color: color&"90")
+        )
+        '''
+    }
+    {
+      name: "veg~u_p1_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          label: "veg_p1",
+          req_clear: span.u_required_clearance*0.25,
+        
+          exclude_points(
+                         get_points(label,Cables,req_clear, "veg"),
+                         combine_points(list(span.stack.u_veg_auto_qa_points)),
+                         label
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_p2_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          radius: span.u_required_clearance*0.5,
+          color: find(model().encroachment_classification[].color,model().encroachment_classification[].encroachment_key = "P2"),
+          
+          make_radial_body(Cables,radius: radius,color: color&"90")
+        )
+        '''
+    }
+    {
+      name: "veg~u_p2_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          label: "veg_p2",
+          req_clear: span.u_required_clearance*0.5,
+        
+          exclude_points(
+            get_points(label,Cables,req_clear,"veg"),
+            combine_points(list(span.stack.u_veg_auto_qa_points,u_p1_points)),
+            label
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_p3_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          radius: span.u_required_clearance*0.75,
+          color: find(model().encroachment_classification[].color,model().encroachment_classification[].encroachment_key = "P3"),
+          
+          make_radial_body(Cables,radius: radius,color: color&"90")
+        )
+        '''
+    }
+    {
+      name: "veg~u_p3_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          label: "veg_p3",
+          req_clear: span.u_required_clearance*0.75,
+        
+          exclude_points(
+            get_points(label,Cables,req_clear,"veg"),
+            combine_points(list(span.stack.u_veg_auto_qa_points,u_p1_points,u_p2_points)),
+            label
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_p4_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          radius: span.u_required_clearance*1,
+          color: find(model().encroachment_classification[].color,model().encroachment_classification[].encroachment_key = "P4"),
+          
+          make_radial_body(Cables,radius: radius,color: color&"90")
+        )
+        '''
+    }
+    {
+      name: "veg~u_p4_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          label: "veg_p4",
+          req_clear: span.u_required_clearance*1,
+        
+          exclude_points(
+            get_points(label,Cables,req_clear,"veg"),
+            combine_points(list(span.stack.u_veg_auto_qa_points,u_p1_points,u_p2_points,u_p3_points)),
+            label
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_p_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        combine_points(list(u_p1_points,u_p2_points,u_p3_points,u_p4_points),"veg_vp")
+        '''
+    }
+    {
+      name: "veg~u_pass_field"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_veg_dist.distance < span.u_required_clearance"
     }
     {
       name: "veg~u_points_ab_veg"
@@ -119,11 +316,27 @@
         let(
           volume: make_clear_to_sky_volume(Cables,0.25m,200m),
           exclude_points(
-            categorize_volume(volume,"oh_veg","veg"),
+            categorize_volume(volume,"veg_oh","veg"),
             span.u_points_cvv,
-            "oh_veg"
+            "veg_oh"
           )
         )
+        '''
+    }
+    {
+      name: "veg~u_prune_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        combine_points(list(
+          u_p1_points,
+          u_p2_points,
+          u_p3_points,
+          u_p4_points
+        ))
         '''
     }
     {
@@ -183,7 +396,7 @@
       documentation: null
       visibility: "module"
       type: "formula"
-      formula: "combine_points(list(u_vp_points,u_buffer_points))"
+      formula: "u_prune_points"
     }
     {
       name: "veg~u_volume_buffer1"
@@ -255,146 +468,6 @@
         )
         
         /*
-        '''
-    }
-    {
-      name: "veg~u_volume_vp1"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          req_clearance: span.u_required_clearance*0.1,  
-          combine_volume(
-            list(  
-                //horizontal and below span volume
-              make_rectangular_volume(Cables,req_clearance,req_clearance,0,1),
-               
-                //clear to sky volume:
-              make_clear_to_sky_volume(Cables,req_clearance,100m)
-            )
-          )
-        )
-        
-        /*
-        Clearance Zones by Span Location
-        •	First 10% of MCS: High priority zone (VP1)
-        •	Middle 70%: Regular monitoring and clearance (VP2)
-        •	Final 20%: Buffer zone (VP3)
-        '''
-    }
-    {
-      name: "veg~u_volume_vp2"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          req_clearance: span.u_required_clearance*0.7,  
-          combine_volume(
-            list(  
-                //horizontal and below span volume
-              make_rectangular_volume(Cables,req_clearance,req_clearance,0,1),
-               
-                //clear to sky volume:
-              make_clear_to_sky_volume(Cables,req_clearance,100m)
-            )
-          )
-        )
-        
-        /*
-        Clearance Zones by Span Location
-        •	First 10% of MCS: High priority zone (VP1)
-        •	Middle 70%: Regular monitoring and clearance (VP2)
-        •	Final 20%: Buffer zone (VP3)
-        '''
-    }
-    {
-      name: "veg~u_volume_vp3"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          req_clearance: span.u_required_clearance,  
-          combine_volume(
-            list(  
-                //horizontal and below span volume
-              make_rectangular_volume(Cables,req_clearance,req_clearance,0,1),
-               
-                //clear to sky volume:
-              make_clear_to_sky_volume(Cables,req_clearance,100m)
-            )
-          )
-        )
-        
-        /*
-        Clearance Zones by Span Location
-        •	First 10% of MCS: High priority zone (VP1)
-        •	Middle 70%: Regular monitoring and clearance (VP2)
-        •	Final 20%: Buffer zone (VP3)
-        '''
-    }
-    {
-      name: "veg~u_vp1_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        exclude_points(
-          categorize_volume(u_volume_vp1,"veg_vp1","veg"),
-          span.u_points_cvv,
-          "veg_vp1"
-        )
-        '''
-    }
-    {
-      name: "veg~u_vp2_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        exclude_points(
-          categorize_volume(u_volume_vp2,"veg_vp2","veg"),
-          combine_points(list(span.u_points_cvv,u_vp1_points)),
-          "veg_vp2"
-        )
-        '''
-    }
-    {
-      name: "veg~u_vp3_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        exclude_points(
-          categorize_volume(u_volume_vp3,"veg_vp3","veg"),
-          combine_points(list(span.u_points_cvv,u_vp1_points,u_vp2_points)),
-          "veg_vp3"
-        )
-        '''
-    }
-    {
-      name: "veg~u_vp_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        combine_points(list(u_vp1_points,u_vp2_points,u_vp3_points),"veg_vp")
         '''
     }
   ]

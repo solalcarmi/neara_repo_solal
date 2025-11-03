@@ -35,14 +35,10 @@
       formula:
         '''
         if(
-          intersect_points(points_veg,span.u_veg_environment.u_vp1_points).num_points > 0, "VP1",
-          intersect_points(points_veg,span.u_veg_environment.u_vp2_points).num_points > 0, "VP2",
-          intersect_points(points_veg,span.u_veg_environment.u_vp3_points).num_points > 0, "VP3",
-          
-          intersect_points(points_veg,span.u_veg_environment.u_buffer1_points).num_points > 0, "Buffer1",
-          intersect_points(points_veg,span.u_veg_environment.u_buffer2_points).num_points > 0, "Buffer2",
-          intersect_points(points_veg,span.u_veg_environment.u_buffer3_points).num_points > 0, "Buffer3",
-          
+          intersect_points(points_veg,span.u_veg_environment.u_p1_points).num_points > 0, "P1",
+          intersect_points(points_veg,span.u_veg_environment.u_p2_points).num_points > 0, "P2",
+          intersect_points(points_veg,span.u_veg_environment.u_p3_points).num_points > 0, "P3",
+          intersect_points(points_veg,span.u_veg_environment.u_p4_points).num_points > 0, "P4",
           
         )
         '''
@@ -106,14 +102,14 @@
         '''
     }
     {
-      name: "points_veg_vp"
+      name: "points_veg_prune"
       prominence: "normal"
       documentation: null
       visibility: "module"
       type: "formula"
       formula:
         '''
-        intersect_points(points_veg,span.u_veg_environment.u_vp_points,"veg_vp")
+        intersect_points(points_veg,span.u_veg_environment.u_prune_points,"veg_prune")
         '''
     }
     {
@@ -179,7 +175,7 @@
             viz("style", "blue bg_color:white font_size:15",
               list(
               viz("text",distance_to_veg.start + (distance_to_veg.end - distance_to_veg.start)*0.5,
-                text_unit(distance_to_veg.distance,"m",2) & "\n" &
+                text_unit(distance_to_veg.distance,"ft",2) & "\n" &
                 encroachment_key
                  ))
               ),
