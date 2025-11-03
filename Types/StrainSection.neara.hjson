@@ -10,7 +10,11 @@
       type: "formula"
       formula:
         '''
-        if(type.conductor_class = "ELEC_INS", "Covered", "Bare")
+        "Bare"
+        
+        
+        
+        //if(type.conductor_class = "ELEC_INS", "Covered", "Bare")
         /*
         try(
           if(and(type.u_veg_management_cond_type = "Acsr",voltage <=1kV), "Bare"),
@@ -35,7 +39,7 @@
       type: "formula"
       formula:
         '''
-        if(voltage <= 1kV, "Lv","Hv")
+        if(voltage < 1kV, "Lv","Hv")
         
         
         

@@ -1,6 +1,6 @@
 {
-  id: "4fc5b81f2a1bee6fa6bd40e3"
-  title: "veg~Span Encroachments"
+  id: "2693de187b60a5f6d359510"
+  title: "veg~Tree"
   description: null
   root: "Model"
   favorite: false
@@ -10,9 +10,22 @@
     query: {
       queries: [
         {
-          collection: "veg~u_span_encroachments"
+          collection: "veg~u_trees"
           filter: {
-            conditions: []
+            conditions: [
+              {
+                type: "annotated"
+                annotated: {
+                  name: "col:has_nearby_bay"
+                  expr: {
+                    type: "field"
+                    field: {
+                      name: "has_nearby_bay"
+                    }
+                  }
+                }
+              }
+            ]
             bounds_filter: "none"
             quick_search: null
           }
@@ -26,13 +39,13 @@
     }
     fields: [
       {
-        name: "gis_layer"
-        title: "Gis Layer"
+        name: "tree_id"
+        title: "Tree Id"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 147
+        width_px: 168
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -46,133 +59,13 @@
         }
       }
       {
-        name: "span"
-        title: "Span"
+        name: "fir_tree"
+        title: "Fir Tree"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "span.ground~u_gis_feeder"
-        title: "Span Gis Feeder"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "pole1.label"
-        title: "Pole1 Label"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "pole2.label"
-        title: "Pole2 Label"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "voltage"
-        title: "Voltage"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "conductor_key"
-        title: "Conductor Key"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "length"
-        title: "Length"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 147
+        width_px: 168
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -192,7 +85,32 @@
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 183
+        width_px: 209
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: [
+              {
+                field_value: ""
+                color: "#FF0000"
+              }
+            ]
+          }
+        }
+      }
+      {
+        name: "has_nearby_bay"
+        title: "Has Nearby Bay"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        width_px: 168
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -206,13 +124,203 @@
         }
       }
       {
-        name: "distance_to_veg.distance"
-        title: "Distance To Veg Distance"
+        name: "nearest_bay_dist"
+        title: "Nearest Bay Dist 2D"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 157
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "tree_loc.y"
+        title: "Tree Loc Y"
+        unit: null
+        decimal_places: 4
+        null_value: ""
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "tree_loc.x"
+        title: "Tree Loc X"
+        unit: null
+        decimal_places: 4
+        null_value: ""
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "affected_tree_height"
+        title: "Affected Tree Height"
+        unit: "ft"
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "prune_zone_key"
+        title: "Prune Zone Status"
+        unit: null
+        decimal_places: 2
+        null_value: "Clear"
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: true
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: [
+              {
+                field_value: "P1"
+                color: "#FF0000"
+              }
+              {
+                field_value: "P2"
+                color: "#FF8000"
+              }
+              {
+                field_value: "P3"
+                color: "#FFFF00"
+              }
+              {
+                field_value: "P4"
+                color: "#00FF00"
+              }
+              {
+                field_value: "Clear"
+                color: "#00FF00"
+              }
+            ]
+          }
+        }
+      }
+      {
+        name: "p1_points.num_points"
+        title: "P1 Points Num Points"
+        unit: null
+        decimal_places: 2
+        null_value: "Clear"
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "color_gradient"
+          color_gradient: {
+            points: [
+              {
+                field_value: 0
+                color: "#00ff00"
+              }
+              {
+                field_value: 0
+                color: "#ff0000"
+              }
+            ]
+          }
+        }
+      }
+      {
+        name: "p2_points.num_points"
+        title: "P2 Points Num Points"
+        unit: null
+        decimal_places: 2
+        null_value: "Clear"
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "p3_points.num_points"
+        title: "P3 Points Num Points"
+        unit: null
+        decimal_places: 2
+        null_value: "Clear"
+        cell_title: null
+        width_px: 168
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: false
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: []
+          }
+        }
+      }
+      {
+        name: "p4_points.num_points"
+        title: "P4 Points Num Points"
+        unit: null
+        decimal_places: 2
+        null_value: "Clear"
+        cell_title: null
+        width_px: 168
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -233,16 +341,16 @@
     org_id: null
   }
   viz_config: {
-    visualizing: false
-    visualizing_quick_toggle: false
+    visualizing: true
+    visualizing_quick_toggle: true
     visualizing_pinned: false
-    color3d_objects: false
-    visualize_on_world_terrain: false
+    color3d_objects: true
+    visualize_on_world_terrain: true
     world_geom_source: false
     elevation_geom_source: null
     default_color: {
-      r: 1
-      g: 0
+      r: 0
+      g: 1
       b: 0
       a: 1
     }
@@ -251,8 +359,8 @@
     overlay_max_zoom: 23
     interactive_terrain_visualization: false
   }
-  local_mode: true
-  global_enabled: false
+  local_mode: false
+  global_enabled: true
   global_search_enabled: false
   properties: {}
 }

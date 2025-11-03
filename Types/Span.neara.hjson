@@ -3,74 +3,42 @@
   is_custom_class: false
   fields: [
     {
-      name: "veg~u_bay_id"
+      name: "veg~u_bay"
       prominence: "normal"
       documentation: null
-      visibility: "module"
+      visibility: "public"
       type: "formula"
-      formula:
-        '''
-        u_from_pole.id & "-" & u_to_pole.id & "_" & vec2(stack.top_span.approximate_midpoint).x &"-"& vec2(stack.top_span.approximate_midpoint).y
-        '''
+      formula: "index(pole1.label, 0)"
     }
     {
-      name: "veg~u_cables_survey"
+      name: "veg~u_bay_worst_encroachment"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "stack.u_worst_veg_encroachment_span.u_veg_environment.u_encroachment_key"
+    }
+    {
+      name: "veg~u_closest_gis"
       prominence: "normal"
       documentation: null
       visibility: "public"
       type: "formula"
       formula:
         '''
-        find(Environments,Environments[].environment[].label = "Survey").Cables
+        index(geo_query_details(
+        model().dt_wires
+        ,geometry,
+        20m),0)
         '''
     }
     {
-      name: "veg~u_clearance_above"
+      name: "veg~u_conductor_type"
       prominence: "normal"
       documentation: null
       visibility: "public"
       type: "formula"
-      formula: "u_required_clearance_details.clearance_above"
-    }
-    {
-      name: "veg~u_clearance_below"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula: "u_required_clearance_details.clearance_below "
-    }
-    {
-      name: "veg~u_clearance_end"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula: ""
-    }
-    {
-      name: "veg~u_clearance_middle"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula: ""
-    }
-    {
-      name: "veg~u_clearance_radial_end"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula: "u_required_clearance_details.clearance_radial_ends"
-    }
-    {
-      name: "veg~u_clearance_radial_middle"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula: "u_required_clearance_details.clearance_radial_middle"
+      formula: "section.type.label"
     }
     {
       name: "veg~u_custom_env_sim"
@@ -91,26 +59,252 @@
         '''
     }
     {
+      name: "veg~u_dynamic_line_rating"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: ""
+    }
+    {
+      name: "veg~u_encroached"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        u_encroachment_key <> "_clear"
+        '''
+    }
+    {
+      name: "veg~u_encroached_tree_count"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "len(u_encroached_trees)"
+    }
+    {
+      name: "veg~u_encroached_trees"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        filter(
+          u_trees,
+          u_trees[].p_points[].num_points > 0
+        )
+        '''
+    }
+    {
       name: "veg~u_encroachment_key"
       prominence: "normal"
       documentation: null
-      visibility: "module"
+      visibility: "public"
       type: "formula"
       formula:
         '''
         try(
           u_veg_environment.u_encroachment_key,
-          "na"
+          "_clear"
         )
         '''
     }
     {
-      name: "veg~u_from_pole"
+      name: "veg~u_encroachment_status"
       prominence: "normal"
       documentation: null
-      visibility: "module"
+      visibility: "public"
       type: "formula"
-      formula: "stack.global_pole1"
+      formula:
+        '''
+        if(
+          and(u_encroached_tree_count > 0, u_fir_risk_tree_count > 0),
+          "ench | fir",
+          and(u_encroached_tree_count > 0, u_fir_risk_tree_count = 0),
+          "ench",
+          and(u_encroached_tree_count = 0, u_fir_risk_tree_count > 0),
+          "fir no ench",
+          
+          "clear"
+        )
+        '''
+    }
+    {
+      name: "veg~u_encroachment_volume"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "get_volume(u_veg_environment.u_p_points, 1ft)"
+    }
+    {
+      name: "veg~u_estimate_trim_cost_remaining"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          u_encroached,
+          u_estimated_trim_cost_total - u_estimated_trim_cost_spent,
+          0
+        )
+        '''
+    }
+    {
+      name: "veg~u_estimated_trim_cost_spent"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          and(u_encroached,u_trim_record),
+          length/(1ft)/5280*u_feeder_summary_details.cost_per_mile,
+          0
+        )
+        '''
+    }
+    {
+      name: "veg~u_estimated_trim_cost_total"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          u_encroached,
+          length/(1ft)/5280*u_feeder_summary_details.cost_per_mile,0
+        )
+        '''
+    }
+    {
+      name: "veg~u_fall_in_risk_assessment"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          veg~u_fall_in_risk_zone.num_points > 15, "Fall in",
+          "Clear"
+        )
+        '''
+    }
+    {
+      name: "veg~u_fall_in_risk_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        categorize_volume(u_fall_in_risk_volume, "fall-in risk", "veg")
+        '''
+    }
+    {
+      name: "veg~u_fall_in_risk_volume"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        make_fall_in_risk_volume(u_survey_cables, 2m, unit_value(45, "degrees"),10m)
+        '''
+    }
+    {
+      name: "veg~u_fall_in_risk_zone"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        categorize_volume(u_fall_in_volume, "FIR", u_point_types)
+        '''
+    }
+    {
+      name: "veg~u_fall_in_volume"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        make_fall_in_risk_volume(
+          u_survey_cables,
+          2ft,
+          45 * unit("degrees"),
+          120ft
+        )
+        '''
+    }
+    {
+      name: "veg~u_feeder_summary_details"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        find(
+          model().dt_feeder_summary,
+          model().dt_feeder_summary[].feeder = u_gis_feeder
+        )
+        '''
+    }
+    {
+      name: "veg~u_fir_risk_tree_count"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "len(u_fir_trees)"
+    }
+    {
+      name: "veg~u_fir_trees"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        filter(
+          u_trees,
+          u_trees[].is_fall_in_risk
+        )
+        '''
+    }
+    {
+      name: "veg~u_gis_conductor"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        get_prop(gis_properties,"Conductor","text")
+        '''
+    }
+    {
+      name: "veg~u_gis_district"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        get_prop(gis_properties,"district","text")
+        '''
     }
     {
       name: "veg~u_gis_feeder"
@@ -120,8 +314,16 @@
       type: "formula"
       formula:
         '''
-        get_prop(gis_properties,"FEEDER","text")
+        get_prop(gis_properties,"feederid","text")
         '''
+    }
+    {
+      name: "veg~u_gis_id"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_closest_gis.item.ast_tag"
     }
     {
       name: "veg~u_gis_layer"
@@ -133,6 +335,105 @@
         '''
         get_prop(gis_properties,"$layer","text")
         '''
+    }
+    {
+      name: "veg~u_gis_map_number"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        get_prop(gis_properties,"MapNumber","text")
+        '''
+    }
+    {
+      name: "veg~u_gis_pole_age"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        try(
+          max(pole1.u_gis_age,pole2.u_gis_age),
+          2000
+        )&""
+        '''
+    }
+    {
+      name: "veg~u_gis_region"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        get_prop(gis_properties,"region","text")
+        '''
+    }
+    {
+      name: "veg~u_gis_service_center"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        get_prop(gis_properties,"servicecen","text")
+        '''
+    }
+    {
+      name: "veg~u_hazard_encroached_tree_count"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        len(filter(
+          u_encroached_trees,
+          u_encroached_trees[].tree[].tree_satellite_record[].tree_health_index_key <= 3
+        ))
+        '''
+    }
+    {
+      name: "veg~u_hazard_fir_tree_count"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "len(u_hazard_fir_trees)"
+    }
+    {
+      name: "veg~u_hazard_fir_trees"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        filter(
+          u_fir_trees,
+          u_fir_trees[].tree[].tree_satellite_record[].tree_health_index_key <= 3
+        )
+        '''
+    }
+    {
+      name: "veg~u_highest_point_of_the_fall_in_risk"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "get_highest_point(u_fall_in_risk_points)"
+    }
+    {
+      name: "veg~u_line_name"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_closest_gis.item.line_name"
     }
     {
       name: "veg~u_neara_url"
@@ -148,6 +449,17 @@
         '''
     }
     {
+      name: "veg~u_point_types"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        list("veg")
+        '''
+    }
+    {
       name: "veg~u_points_cvv"
       prominence: "normal"
       documentation: null
@@ -155,7 +467,7 @@
       type: "formula"
       formula:
         '''
-        get_points("cvv_veg",survey_catenaries[].catenary,try(model().u_cvv_radius,10cm),"veg")
+        get_points("cvv_veg",survey_catenaries[].catenary,try(model().u_cvv_radius,20cm),"veg")
         '''
     }
     {
@@ -166,7 +478,38 @@
       type: "formula"
       formula:
         '''
-        get_points("veg_sweep",u_wind_sweep,0.1m)
+        exclude_points(
+          get_points("veg_sweep",u_wind_sweep_body,0.2m,"veg"),
+          u_points_cvv
+        )
+        '''
+    }
+    {
+      name: "veg~u_pole_util"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        try(
+          max(pole1.u_pla_report_results.pole_util,pole2.u_pla_report_results.pole_util) + 0,
+          0.5
+        )
+        '''
+    }
+    {
+      name: "veg~u_prio_indices"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        find(
+          model().dt_indices,
+          model().dt_indices[].feeder = u_gis_feeder
+        )
         '''
     }
     {
@@ -184,12 +527,30 @@
         '''
     }
     {
+      name: "veg~u_region_in_gis"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_closest_gis.item.region"
+    }
+    {
       name: "veg~u_required_clearance"
       prominence: "normal"
       documentation: null
       visibility: "module"
       type: "formula"
-      formula: "if(section.voltage >= 1kV, 4m, 3m)"
+      formula:
+        '''
+        (u_voltage_2 - 22kV)*0.4/12ft
+        /unit("kV")
+        +
+        parse_num(find(model().dt_nesc_232[].clearance_22kv,
+                       model().dt_nesc_232[].nature = "4 Forest"
+                       ))
+                  *
+                  unit("ft")
+        '''
     }
     {
       name: "veg~u_required_clearance_details"
@@ -206,41 +567,6 @@
             model().veg_clearance_rules[].span_length_lower_limit <= length, 
             model().veg_clearance_rules[].span_length_upper_limit >= length,
           )  
-        )
-        '''
-    }
-    {
-      name: "veg~u_span_id"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        u_from_pole.id & "-" & u_to_pole.id & "_" & id
-        '''
-    }
-    {
-      name: "veg~u_span_trees"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        let(
-          query_dist: u_required_clearance_details.clearance_radial_middle + 5m,
-        
-          broadcast(
-            tree: geo_query(model().dt_trees,geometry,query_dist+ 0),
-            
-            make_immutable_record(
-              "SpanTrees",
-                  
-              span: not_null(self),
-              tree: tree,
-             ) 
-          )
         )
         '''
     }
@@ -272,12 +598,116 @@
         '''
     }
     {
-      name: "veg~u_to_pole"
+      name: "veg~u_survey_cables"
       prominence: "normal"
       documentation: null
-      visibility: "module"
+      visibility: "public"
       type: "formula"
-      formula: "stack.global_pole2"
+      formula: "u_survey_environment.Cables"
+    }
+    {
+      name: "veg~u_survey_environment"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        find(
+          Environments,
+          Environments[].environment[].weather[].wire_temperature_query = enums().WireTemperatureQuery.stringing
+        )
+        '''
+    }
+    {
+      name: "veg~u_test2"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: ""
+    }
+    {
+      name: "veg~u_test_dlr"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_wind_sweep_body"
+    }
+    {
+      name: "veg~u_test_so"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_veg_environment"
+    }
+    {
+      name: "veg~u_test_soso"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: ""
+    }
+    {
+      name: "veg~u_the_global_id"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        index(text_split(id,"-",true),0)
+        '''
+    }
+    {
+      name: "veg~u_trees"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          nearby_trees: geo_query(model().u_trees, geometry, 30ft),
+          
+          if(
+            len(nearby_trees) > 0,
+            broadcast(
+             tree: nearby_trees,
+             make_immutable_record(
+               "SpanTrees",
+               span: self,
+               tree: tree
+             )
+           )
+         )
+        )
+        '''
+    }
+    {
+      name: "veg~u_trim_complete"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula: "u_trim_record <> null"
+    }
+    {
+      name: "veg~u_trim_record"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        find(
+          model().anno_trim_update_span,
+          model().anno_trim_update_span[].span_id = u_the_global_id
+        )
+        '''
     }
     {
       name: "veg~u_ui_span_clearance_details"
@@ -290,35 +720,30 @@
         ui_panel("",
           
           "Model Details",
-          ui_properties_panel(key_column_size: "medium",
+          ui_properties_panel(key_column_size: "small",
             ui_properties_row("Source", if(gis_properties <> null, "Gis", "Point cloud")),
               if(gis_properties <> null,ui_properties_row("Gis layer", u_gis_layer)),
             ui_properties_row("Voltage", text_unit(section.voltage,"kV",2)),    
-            ui_properties_row("Length", text_unit(length,"m",2)),
-            ui_properties_row("Cond Class", section.type.u_veg_management_cond_type),
+            ui_properties_row("Length", text_unit(length,"ft",2)),
+            ui_properties_row("Cond Class", section.type.type),
           ),
           "Encroachment Zone",
-          ui_properties_panel(key_column_size: "medium",  
+          ui_properties_panel(key_column_size: "small",  
             ui_properties_row("Clearance Rules Index", u_required_clearance_details.index),
-            ui_properties_row("radial mid", text_unit(u_required_clearance_details.clearance_radial_middle,"m",2)),
-            ui_properties_row("radial end", text_unit(u_required_clearance_details.clearance_radial_ends,"m",2)),
-            if(u_required_clearance_details.clearance_above > 0, ui_properties_row("radial end", text_unit(u_required_clearance_details.clearance_above,"m",2))),
-            if(u_required_clearance_details.clearance_below > 0, ui_properties_row("radial end", text_unit(u_required_clearance_details.clearance_below,"m",2))),
-              
-            ui_properties_row("Show clearance volume", ui_input_check(model(),"u_show_encroachment_volume")),  
-            if(model().u_show_encroachment_volume,
-              ui_input_segmented_control(model(),"u_selected_encroachment_volume", list("VP1","VP2","VP3"))
-            ),
-          
-           ui_properties_row("Show buffer volume", ui_input_check(model(),"u_show_buffer_volume")),   
-            if(model().u_show_buffer_volume,
-            ui_input_segmented_control(model(),"u_selected_buffer_volume", list("Buffer1","Buffer2","Buffer3"))
-            ),
-           
+            ui_properties_row("Radial Clearance", text_unit(u_required_clearance_details.clearance_radial_middle,"ft",2)),
+                 
           ),
         
         )
         '''
+    }
+    {
+      name: "veg~u_veg_auto_qa_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: ""
     }
     {
       name: "veg~u_veg_environment"
@@ -328,7 +753,10 @@
       type: "formula"
       formula:
         '''
-        find(Environments,Environments[].environment[].label = "no wind")
+        find(
+          Environments,
+          Environments[].environment[].weather[].wire_temperature_query = enums().WireTemperatureQuery.stringing
+        )
         '''
     }
     {
@@ -355,126 +783,6 @@
         '''
     }
     {
-      name: "veg~u_viz_buffer1_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_buffer1_points,
-          class: "Buffer1",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-              
-          if(
-            and(
-              model().u_show_veg_pc_colouring_buffer,
-              any(model().u_selected_buffer_key_pc_colour = list("All",class)),
-              gis_boolean,
-            ),
-            points
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_buffer2_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_buffer2_points,
-          class: "Buffer2",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-              
-          if(
-            and(
-              model().u_show_veg_pc_colouring_buffer,
-              any(model().u_selected_buffer_key_pc_colour = list("All",class)),
-              gis_boolean,
-            ),
-            points
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_buffer3_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_buffer3_points,
-          class: "Buffer3",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-              
-          if(
-            and(
-              model().u_show_veg_pc_colouring_buffer,
-              any(model().u_selected_buffer_key_pc_colour = list("All",class)),
-              gis_boolean,
-            ),
-            points
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_buffer_volume"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        if(
-          not(selected),null,
-          not(model().u_show_buffer_volume),null,
-          
-          model().u_selected_buffer_volume = "Buffer1", u_veg_environment.u_volume_buffer1,
-          model().u_selected_buffer_volume = "Buffer2", u_veg_environment.u_volume_buffer2,
-          model().u_selected_buffer_volume = "Buffer3", u_veg_environment.u_volume_buffer3,
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_clearance_volume"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        if(
-          not(selected),null,
-          not(model().u_show_encroachment_volume),null,
-          
-          model().u_selected_encroachment_volume = "VP1", u_veg_environment.u_volume_vp1,
-          model().u_selected_encroachment_volume = "VP2", u_veg_environment.u_volume_vp2,
-          model().u_selected_encroachment_volume = "VP3", u_veg_environment.u_volume_vp3,
-        )
-        '''
-    }
-    {
       name: "veg~u_viz_custom_env"
       prominence: "normal"
       documentation: null
@@ -495,12 +803,343 @@
                 list(
                   viz("line",u_custom_env_sim.u_veg_dist.start,u_custom_env_sim.u_veg_dist.end),
                   viz("text",u_custom_env_sim.u_veg_dist.start + (u_custom_env_sim.u_veg_dist.end - u_custom_env_sim.u_veg_dist.start)*0.5,
-                    text_unit(u_custom_env_sim.u_veg_dist.distance,"m",2)
+                    text_unit(u_custom_env_sim.u_veg_dist.distance,"ft",2)
                   )  
                 )
               )
             ))
           ))
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_fall_in_arcs"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          model().u_show_fall_in_arcs,
+          viz(u_trees[].viz_arc_to_span)
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_oh_dynamic_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_custom_env_sim.u_points_oh_veg,
+          class: "OH",
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_oh_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_veg_environment.u_points_oh_veg,
+          class: "OH",
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p1_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          viz: u_veg_environment.u_p1_body,
+          class: "P1",
+          if(
+            and(
+              model().u_show_encroachment_bodies,
+              any(model().u_selected_encroachment_key_body = list("All",class)),
+             len(filter(model().Spans,model().Spans[].selected)) = 1,
+              selected
+            ),
+            viz
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p1_dynamic_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_custom_env_sim.u_p1_points,
+          class: "P1",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p1_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_veg_environment.u_p1_points,
+          class: "P1",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p2_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          viz: u_veg_environment.u_p2_body,
+          class: "P2",
+          if(
+            and(
+              model().u_show_encroachment_bodies,
+              any(model().u_selected_encroachment_key_body = list("All",class)),
+              len(filter(model().Spans,model().Spans[].selected)) = 1,
+              selected
+            ),
+            viz
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p2_dynamic_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_custom_env_sim.u_p2_points,
+          class: "P2",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p2_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_veg_environment.u_p2_points,
+          class: "P2",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p3_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          viz: u_veg_environment.u_p3_body,
+          class: "P3",
+          if(
+            and(
+              model().u_show_encroachment_bodies,
+              any(model().u_selected_encroachment_key_body = list("All",class)),
+              len(filter(model().Spans,model().Spans[].selected)) = 1,
+              selected
+            ),
+            viz
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p3_dynamic_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_custom_env_sim.u_p3_points,
+          class: "P3",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p3_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_veg_environment.u_p3_points,
+          class: "P3",
+        
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p4_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          viz: u_veg_environment.u_p4_body,
+          class: "P4",
+          if(
+            and(
+              model().u_show_encroachment_bodies,
+              any(model().u_selected_encroachment_key_body = list("All",class)),
+              len(filter(model().Spans,model().Spans[].selected)) = 1,
+              selected
+            ),
+            viz
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p4_dynamic_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_custom_env_sim.u_p4_points,
+          class: "P4",
+            
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_viz_p4_points"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        let(
+          points: u_veg_environment.u_p4_points,
+          class: "P4",
+          if(
+            and(
+              model().u_show_veg_pc_colouring_encroachments,
+              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
+              points.num_points > 0,
+            ),
+            points
+          )
         )
         '''
     }
@@ -514,7 +1153,7 @@
         '''
         if(
           and(selected,model().u_show_wind_sweep_body),
-          get_points("veg_ws",u_wind_sweep_body,0.2m,"veg")
+          u_points_veg_wind_sweep
         )
         '''
     }
@@ -578,14 +1217,7 @@
       formula:
         '''
         let(
-          focus_sections: filter(u_span_veg_sections,u_span_veg_sections[].points_veg_vp[].num_points > 0),
-            gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-            
-        
+          focus_sections: filter(u_span_veg_sections,u_span_veg_sections[].points_veg_prune[].num_points > 0),
           let(
             viz: 
               if(
@@ -597,96 +1229,9 @@
                ),      
              
              if(
-              and(
                 model().u_show_encroachment_measurements,
-                gis_boolean
-              ),
-              viz   
+                viz   
             )   
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_vp1_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_vp1_points,
-          class: "VP1",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-            
-          if(
-            and(
-              model().u_show_veg_pc_colouring_encroachments,
-              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
-              gis_boolean
-            ),
-            points
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_vp2_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_vp2_points,
-          class: "VP2",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-            
-          if(
-            and(
-              model().u_show_veg_pc_colouring_encroachments,
-              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
-              gis_boolean
-            ),
-            points
-          )
-        )
-        '''
-    }
-    {
-      name: "veg~u_viz_vp3_points"
-      prominence: "normal"
-      documentation: null
-      visibility: "module"
-      type: "formula"
-      formula:
-        '''
-        let(
-          points: u_veg_environment.u_vp3_points,
-          class: "VP3",
-          gis_boolean:
-            or(
-              and(gis_properties = null,  not(model().u_show_pc_for_only_gis_spans)),
-              gis_properties <> null
-            ),
-            
-          if(
-            and(
-              model().u_show_veg_pc_colouring_encroachments,
-              any(model().u_selected_encroachment_key_pc_colour = list("All",class)),
-              gis_boolean
-            ),
-            points
           )
         )
         '''
@@ -767,12 +1312,12 @@
         '''
     }
     {
-      name: "veg~u_vp2_points"
+      name: "veg~u_voltage_2"
       prominence: "normal"
       documentation: null
       visibility: "public"
       type: "formula"
-      formula: ""
+      formula: "345kV"
     }
     {
       name: "veg~u_wind_direction_vector"
@@ -814,26 +1359,6 @@
         simulate(
           self,
           environment: make_environment(wire_temperature: model().u_temperature, wind_pressure_cond:model().u_wind_pressure)
-        )
-        '''
-    }
-    {
-      name: "veg~u_worst_encroachment"
-      prominence: "normal"
-      documentation: null
-      visibility: "public"
-      type: "formula"
-      formula:
-        '''
-        if(
-          u_veg_environment.u_vp1_points.num_points > 0, "VP1",
-          u_veg_environment.u_vp2_points.num_points > 0, "VP2",
-          u_veg_environment.u_vp3_points.num_points > 0, "VP3",
-          u_veg_environment.u_buffer1_points.num_points > 0, "Buffer1",
-          u_veg_environment.u_buffer2_points.num_points > 0, "Buffer2",
-          u_veg_environment.u_buffer3_points.num_points > 0, "Buffer3",
-        
-          "clear"
         )
         '''
     }

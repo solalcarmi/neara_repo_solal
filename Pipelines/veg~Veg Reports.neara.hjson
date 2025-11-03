@@ -1,10 +1,10 @@
 {
-  id: "7abcae703dcb03cc1f218ba"
-  key: "veg~Validation_2"
-  name_prefix: "vegValidation/"
+  id: "1e9bed594484b611947c015"
+  key: "veg~Veg Reports"
+  name_prefix: "Veg/"
   variables: [
     {
-      name: "MODEL"
+      name: "NETWORK_MODEL"
       title: ""
       type: {
         kind: "dataset"
@@ -12,19 +12,19 @@
           type: "model"
         }
       }
-      value: "djEszau6pZPB"
+      value: "dNKHFLxsSeZR"
       featured: true
     }
     {
-      name: "GIS"
+      name: "POINTCLOUD"
       title: ""
       type: {
         kind: "dataset"
         dataset: {
-          type: "geo_data"
+          type: "point_cloud"
         }
       }
-      value: "dGk9tjGXsoqY"
+      value: "dDfYFWEIAYcb"
       featured: true
     }
     {
@@ -36,23 +36,11 @@
           type: "geo_data"
         }
       }
-      value: "dx8AKBACcYsA"
+      value: "dA38dHKqiCWx"
       featured: true
     }
     {
-      name: "POINT_CLOUD"
-      title: ""
-      type: {
-        kind: "dataset"
-        dataset: {
-          type: "point_cloud"
-        }
-      }
-      value: "dLkkKQbFAzGH"
-      featured: true
-    }
-    {
-      name: "BUSH_FIRE_POLY"
+      name: "TREE_SAT"
       title: ""
       type: {
         kind: "dataset"
@@ -60,11 +48,11 @@
           type: "geo_data"
         }
       }
-      value: "di3zR8sXyOjM"
+      value: "d0grUIEPDm9c"
       featured: true
     }
     {
-      name: "DELIV_BLOCKS"
+      name: "ROADS"
       title: ""
       type: {
         kind: "dataset"
@@ -72,11 +60,11 @@
           type: "geo_data"
         }
       }
-      value: "dLrUcINNZs8b"
+      value: "dFobcrTHBnxd"
       featured: true
     }
     {
-      name: "DEPOTS"
+      name: "TRIM"
       title: ""
       type: {
         kind: "dataset"
@@ -84,37 +72,39 @@
           type: "geo_data"
         }
       }
-      value: "dt1By7PgVM1L"
+      value: "dyNCekFn8qE7"
       featured: true
     }
     {
-      name: "BLOCK"
+      name: "PARCELS"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dws4y7VqtHLx"
+      featured: true
+    }
+    {
+      name: "DATASET_KEY"
       title: ""
       type: {
         kind: "text"
         text: {}
       }
-      value: "Area01"
-      featured: true
-    }
-    {
-      name: "VERSION"
-      title: ""
-      type: {
-        kind: "text"
-        text: {}
-      }
-      value: "1"
+      value: "Batch1_demo"
       featured: true
     }
   ]
   stages: [
     {
       action: "process"
-      title: "Validation Report"
+      title: "Veg Reports"
       explicit_dataset_id: ""
       match_by_name: true
-      dataset_name_suffix: "%BLOCK%_v%VERSION%"
+      dataset_name_suffix: "Reports/%DATASET_KEY%"
       dataset_type: "analytics"
       text_config:
         '''
@@ -123,7 +113,7 @@
           "templateDesignId": "%PROJECT_ID%",
           "datasets": [
             {
-              "datasetId": "%MODEL%",
+              "datasetId": "%NETWORK_MODEL%",
               "gridGeometrySource": true,
               "gridDataSource": true,
               "config": {
@@ -131,93 +121,94 @@
               }
             },
             {
-              "datasetId": "%GIS%",
-              "gridGeometrySource": false,
-              "gridDataSource": true,
+              "datasetId": "%POINTCLOUD%",
+              "gridGeometrySource": true,
+              "gridDataSource": false,
               "config": {
-                "type": "gis"
+                "type": "pointcloud"
               }
             },
             {
-              "datasetId": "%DEPOTS%",
-              "gridGeometrySource": false,
-              "gridDataSource": true,
-              "config": {
-                "type": "gis"
-              }
-            },
-            {
-              "datasetId": "%DELIV_BLOCKS%",
-              "gridGeometrySource": false,
-              "gridDataSource": true,
-              "config": {
-                "type": "gis"
-              }
-            },
-            {
-              "datasetId": "%BUSH_FIRE_POLY%",
-              "gridGeometrySource": false,
-              "gridDataSource": true,
-              "config": {
-                "type": "gis"
-              }
-            },
-            {
-              "datasetId": "%POINT_CLOUD%",
+              "datasetId": "%TREE_SEG%",
               "gridGeometrySource": false,
               "gridDataSource": false,
               "config": {
-                "type": "pointcloud",
-                "densities": {
-                  "ground": -1,
-                  "ground2": -1,
-                  "water": -1,
-                  "road": -1,
-                  "veg": 2,
-                  "building": 1,
-                  "fence": -1,
-                  "vehicle": -1,
-                  "smo_gnd": -1,
-                  "smo_rt": -1,
-                  "antenna_rt": -1,
-                  "overpass": -1,
-                  "electrical": -1,
-                  "railway": -1,
-                  "pipeline": -1,
-                  "infra": -1,
-                  "special": -1,
-                  "unclassified": -1,
-                  "noise": -1,
-                  "pole_p": -1,
-                  "pole_np": -1,
-                  "stays": -1,
-                  "tower": -1,
-                  "structure": -1,
-                  "cond": 2
-                }
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%TREE_SAT%",
+              "gridGeometrySource": false,
+              "gridDataSource": false,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%ROADS%",
+              "gridGeometrySource": false,
+              "gridDataSource": false,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%TRIM%",
+              "gridGeometrySource": false,
+              "gridDataSource": false,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%PARCELS%",
+              "gridGeometrySource": false,
+              "gridDataSource": false,
+              "config": {
+                "type": "gis"
               }
             }
           ],
-          "geoGridConfig": {
-            "cellMinSize": 256,
-            "cellMaxSize": 256
-          },
-          "pointcloudDensities": {},
-          "geoDataLoadConfig": {
-            "coverCell": true,
-            "coverModel": true,
-            "coverGeoData": true
+          "reports": [
+            {
+              "reportName": "veg~Span"
+            },
+            {
+              "reportName": "veg~Tree"
+            }
+          ],
+          "pointcloudDensities": {
+            "ground": 0,
+            "ground2": -1,
+            "water": -1,
+            "road": -1,
+            "veg": 2,
+            "building": 2,
+            "fence": 2,
+            "vehicle": -1,
+            "electrical": -1,
+            "railway": -1,
+            "pipeline": -1,
+            "special": -1,
+            "noise": -1,
+            "stays": -1,
+            "tower": -1,
+            "structure": 1,
+            "cond": 1
           },
           "pointCloudLoadConfig": {
             "coverCell": true,
-            "coverModel": false,
-            "coverGeoData": false
+            "coverModel": false
           },
-          "reports": [
-            {
-              "reportName": "veg~Validation2"
-            }
-          ]
+          "geoGridConfig": {
+            "cellMinSize": 500,
+            "cellMaxSize": 4000,
+            "cellMaxObjectCount": 600
+          },
+          "geoDataLoadConfig": {
+            "coverCell": true,
+            "coverModel": false
+          }
         }
         '''
       dataset_key: ""
@@ -242,24 +233,24 @@
               coordinates: [
                 [
                   [
-                    150.50475599815096
-                    -32.31993210600431
+                    -102.78929112725284
+                    32.20777208125872
                   ]
                   [
-                    150.38501910221856
-                    -32.454938992040375
+                    -102.78105138115909
+                    31.870177708911076
                   ]
                   [
-                    150.91236285221856
-                    -32.58000260664071
+                    -102.34434483819034
+                    31.881839598471995
                   ]
                   [
-                    150.91236285221856
-                    -32.264695257019255
+                    -102.35807774834659
+                    32.200799992903995
                   ]
                   [
-                    150.50475599815096
-                    -32.31993210600431
+                    -102.78929112725284
+                    32.20777208125872
                   ]
                 ]
               ]

@@ -1,6 +1,6 @@
 {
-  id: "a62c88b39cb7f632a22cd573"
-  title: "veg~Clearance Rules"
+  id: "9d6abcf5e67d94f4f7283740"
+  title: "veg~Span"
   description: null
   root: "Model"
   favorite: false
@@ -10,9 +10,39 @@
     query: {
       queries: [
         {
-          collection: "veg~u_veg_clearance_rules_read_ony"
+          collection: "Spans"
           filter: {
-            conditions: []
+            conditions: [
+              {
+                type: "annotated"
+                annotated: {
+                  name: "col:veg~u_encroachment_key"
+                  expr: {
+                    type: "func"
+                    func: {
+                      name: "in"
+                      args: [
+                        {
+                          type: "field"
+                          field: {
+                            name: "veg~u_encroachment_key"
+                          }
+                        }
+                        {
+                          type: "list_str"
+                          list_str: {
+                            value: [
+                              "P3"
+                            ]
+                          }
+                        }
+                      ]
+                      named_args: {}
+                    }
+                  }
+                }
+              }
+            ]
             bounds_filter: "none"
             quick_search: null
           }
@@ -26,13 +56,13 @@
     }
     fields: [
       {
-        name: "index"
-        title: "Index"
+        name: "self"
+        title: "Self"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 75
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -46,13 +76,13 @@
         }
       }
       {
-        name: "conductor_key"
-        title: "Conductor Key"
+        name: "length"
+        title: "Length"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 158
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -66,13 +96,13 @@
         }
       }
       {
-        name: "span_length_lower_limit"
-        title: "Span Length Lower Limit"
+        name: "veg~u_voltage_2"
+        title: "Voltage"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 165
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -86,13 +116,13 @@
         }
       }
       {
-        name: "span_length_upper_limit"
-        title: "Span Length Upper Limit"
+        name: "veg~u_required_clearance"
+        title: "Required Clearance"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 165
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -106,13 +136,13 @@
         }
       }
       {
-        name: "clearance_radial_middle"
-        title: "Clearance Radial Middle"
+        name: "veg~u_veg_environment.veg~u_encroachment_key"
+        title: "Veg Environment Encroachment Key"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 180
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -126,13 +156,54 @@
         }
       }
       {
-        name: "clearance_radial_ends"
-        title: "Clearance Radial Ends"
+        name: "veg~u_encroachment_key"
+        title: "Span Encroachment Key"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 169
+        width_px: 111
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        colored: true
+        color_map: {
+          type: "key_value_color_list"
+          key_value_color_list: {
+            list: [
+              {
+                field_value: "P1"
+                color: "#FF0000"
+              }
+              {
+                field_value: "P2"
+                color: "#FF8000"
+              }
+              {
+                field_value: "P3"
+                color: "#FFFF00"
+              }
+              {
+                field_value: "P4"
+                color: "#00FFFF"
+              }
+              {
+                field_value: "_clear"
+                color: "#00FF00"
+              }
+            ]
+          }
+        }
+      }
+      {
+        name: "veg~u_encroached"
+        title: "Encroached"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -146,93 +217,42 @@
         }
       }
       {
-        name: "clearance_ends"
-        title: "Clearance Ends"
+        name: "veg~u_encroachment_volume"
+        title: "Encroachment Volume"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 120
+        width_px: 111
         quicksearch: false
         search_option: "none"
         show_spatial: false
         grouped: false
         colored: false
         color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
+          type: "color_gradient"
+          color_gradient: {
+            points: [
+              {
+                field_value: 0
+                color: "#00ff00"
+              }
+              {
+                field_value: 334.59185933107204
+                color: "#ff0000"
+              }
+            ]
           }
         }
       }
       {
-        name: "clearance_middle"
-        title: "Clearance Middle"
+        name: "veg~u_custom_env_sim.veg~u_pass_field"
+        title: "Custom Env Sim Pass Field"
         unit: null
         decimal_places: 2
         null_value: ""
         cell_title: null
-        width_px: 120
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "clearance_below"
-        title: "Clearance Below"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 120
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "clearance_above"
-        title: "Clearance Above"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 119
-        quicksearch: false
-        search_option: "none"
-        show_spatial: false
-        grouped: false
-        colored: false
-        color_map: {
-          type: "key_value_color_list"
-          key_value_color_list: {
-            list: []
-          }
-        }
-      }
-      {
-        name: "bushfire_factor"
-        title: "Bushfire Factor"
-        unit: null
-        decimal_places: 2
-        null_value: ""
-        cell_title: null
-        width_px: 157
+        width_px: 135
         quicksearch: false
         search_option: "none"
         show_spatial: false
@@ -254,16 +274,16 @@
   }
   viz_config: {
     visualizing: false
-    visualizing_quick_toggle: false
+    visualizing_quick_toggle: true
     visualizing_pinned: false
     color3d_objects: false
-    visualize_on_world_terrain: false
+    visualize_on_world_terrain: true
     world_geom_source: false
     elevation_geom_source: null
     default_color: {
-      r: 0.25098039215686274
-      g: 0.25098039215686274
-      b: 1
+      r: 0.5
+      g: 1
+      b: 0
       a: 1
     }
     threshold: 5
@@ -271,8 +291,8 @@
     overlay_max_zoom: 23
     interactive_terrain_visualization: false
   }
-  local_mode: true
-  global_enabled: false
-  global_search_enabled: false
+  local_mode: false
+  global_enabled: true
+  global_search_enabled: true
   properties: {}
 }

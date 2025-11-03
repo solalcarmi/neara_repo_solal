@@ -1,0 +1,10 @@
+{
+  id: "c3de23c79be4fe25f1a1382"
+  name: "veg~View Settings"
+  is_tab_panel: true
+  formula: "veg~u_user_panel"
+  is_favourite: false
+  properties: {
+    veg~u_selected_analytic_report: ""
+  }
+}

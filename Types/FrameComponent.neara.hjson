@@ -1,14 +1,17 @@
 {
-  token: "SectionAttachment"
+  token: "FrameComponent"
   is_custom_class: false
   fields: [
     {
-      name: "veg~u_max_cable_2d_dist_to_pole"
+      name: "veg~u_veg_auto_qa_points"
       prominence: "normal"
       documentation: null
       visibility: "module"
       type: "formula"
-      formula: "max(CableAttachments[].u_2d_dist_to_pole)"
+      formula:
+        '''
+        get_points("veg_qa",position,1.5m,"veg")
+        '''
     }
   ]
 }

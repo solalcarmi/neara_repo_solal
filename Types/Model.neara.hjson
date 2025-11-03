@@ -3,6 +3,54 @@
   is_custom_class: false
   fields: [
     {
+      name: "veg~u_activated_analytics_report"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_analytic_report_list"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        list(
+          "Span Encroachment",
+          "Fall-in Risk",
+          "Fall-in w/o Encroachment",
+        )
+        '''
+    }
+    {
+      name: "veg~u_analytics_report_activation"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          other_reports: filter(AnalyticsReports,AnalyticsReports <> u_selected_analytic_server_report),          
+          if(
+            u_selected_analytic_server_report,
+            ui_button(
+              "Activate View", 
+              do(
+                u_selected_analytic_server_report.u_visualize_on,
+                other_reports[].u_visualize_off, 
+                make_field_mutation(self, u_activated_analytics_report: u_selected_analytics_report),
+               ),
+                enabled: u_activated_analytics_report <> u_selected_analytics_report
+            )
+          )
+        )
+        '''
+    }
+    {
       name: "veg~u_buffer_zone_increment"
       prominence: "normal"
       documentation: null
@@ -18,7 +66,7 @@
       visibility: "module"
       type: "property"
       kind: "real"
-      unit: "celsius"
+      unit: "fahrenheit"
     }
     {
       name: "veg~u_cust_env_wind_direction"
@@ -67,6 +115,28 @@
       unit: "mm"
     }
     {
+      name: "veg~u_db_report_cost_per_mile"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        get_analytics_report_visible_rows("veg~Span_dbCostPerMile")
+        '''
+    }
+    {
+      name: "veg~u_db_selected_circuit"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        list("BLUEA2102/Primary Conductor - OH"&"")
+        '''
+    }
+    {
       name: "veg~u_enable_custom_env"
       prominence: "normal"
       documentation: null
@@ -91,13 +161,10 @@
       formula:
         '''
         map(
-          "VP1", "red",
-          "VP1", "orange",
-          "VP1", "yellow",
-          
-          "Buffer1", "cyan",
-          "Buffer2", "blue",
-          "Buffer3", "purple",
+          "P1", "red",
+          "P2", "orange",
+          "P3", "yellow",
+          "P4", "cyan",
         )
         '''
     }
@@ -111,6 +178,203 @@
         '''
         parse_timestamp("yyyy-MM-ddTHH:mm:ssZ", "1970-01-01T00:00:00Z+00")
         '''
+    }
+    {
+      name: "veg~u_filter_district_formula"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          or(u_filter_district_selected = "",u_filter_district_selected = null, u_filter_district_selected = "all"),
+          
+          list("MID","ODE"),
+          list(u_filter_district_selected)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_district_select"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: list("all","MID","ODE"),
+          
+          ui_input_suggest(self,"u_filter_district_selected",options)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_district_selected"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_filter_encroachment_formula"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          or(u_filter_encroachment_selected = "",u_filter_encroachment_selected = null, u_filter_encroachment_selected = "all"),
+          
+          list("clear","P1","P2","P3","P4"),
+          list(u_filter_encroachment_selected)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_encroachment_select"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: list("all","P1","P2","P3","P4"),
+          
+          ui_input_suggest(self,"u_filter_encroachment_selected",options)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_encroachment_selected"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_filter_feeder_formula"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          or(u_filter_feeder_selected = "",u_filter_feeder_selected = null, u_filter_feeder_selected = "all"),
+          
+          dt_feeder_summary[].feeder,
+          list(u_filter_feeder_selected)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_feeder_select"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: flatten(list(list("all"),dt_feeder_summary[].feeder)),
+          
+          ui_input_suggest(self,"u_filter_feeder_selected",options)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_feeder_selected"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_filter_voltage_formula"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          or(u_filter_voltage_selected = "",u_filter_voltage_selected = null, u_filter_voltage_selected = "all"), 
+          list("0.00kV","12.50kV","13.20kV","21.60kV"),
+          u_filter_voltage_selected = "LV", list("0.00kV"),
+          u_filter_voltage_selected = "HV", list("12.50kV","13.20kV","21.60kV"),
+          list("0.00kV","12.50kV","13.20kV","21.60kV"),
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_voltage_select"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: list("all","LV","HV"),
+          
+          ui_input_suggest(self,"u_filter_voltage_selected",options)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_voltage_selected"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_filter_year_formula"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        if(
+          or(u_filter_year_selected = "",u_filter_year_selected = null, u_filter_year_selected = "all"),
+          
+          range(1948,2030)&"",
+          
+          (range(int(index(text_split(u_filter_year_selected,"-"),0)),int(index(text_split(u_filter_year_selected,"-"),1))+1))&""
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_year_select"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: list("2010-2025","2000-2009","1975-1999","1950-1974"),
+          
+          ui_input_suggest(self,"u_filter_year_selected",options)
+        )
+        '''
+    }
+    {
+      name: "veg~u_filter_year_selected"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
     }
     {
       name: "veg~u_growth_rate"
@@ -163,6 +427,27 @@
       unit: "Pa"
     }
     {
+      name: "veg~u_pla_results_report"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          props: fetch_analytics_report("oncor~Oncor PLA",dataset_id: "dGwb5XGPlXwR"),
+          
+          broadcast(
+            prop: props,
+            make_immutable_record(
+              "PLAReport",
+              properties: prop
+            )
+          )
+        )
+        '''
+    }
+    {
       name: "veg~u_point_cloud_layer_veg"
       prominence: "normal"
       documentation: null
@@ -211,6 +496,21 @@
       type: "property"
       kind: "real"
       unit: "cm"
+    }
+    {
+      name: "veg~u_select_analytics_report"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: u_analytic_report_list,
+          
+          ui_input_suggest(self,"u_selected_analytics_report",options)
+        )
+        '''
     }
     {
       name: "veg~u_select_base_environment"
@@ -268,6 +568,22 @@
       kind: "text"
     }
     {
+      name: "veg~u_select_encroachment_key_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        let(
+          options: list("P1","P2","P3","P4"),
+          
+          ui_input_segmented_control(self, "u_selected_encroachment_key_body",options)
+        
+        )
+        '''
+    }
+    {
       name: "veg~u_select_encroachment_key_measurement"
       prominence: "normal"
       documentation: null
@@ -276,7 +592,7 @@
       formula:
         '''
         let(
-          options: list("Worst","All","VP1","VP2","VP3"),
+          options: list("Worst","All","P1","P2","P3","P4"),
             
           ui_input_segmented_control(self, "u_selected_encroachment_key_measurement",options)
         
@@ -292,12 +608,34 @@
       formula:
         '''
         let(
-          options: list("All","VP1","VP2","VP3"),
+          options: list("All","P1","P2","P3","P4","OH"),
           
           ui_input_segmented_control(self, "u_selected_encroachment_key_pc_colour",options)
         
         )
         '''
+    }
+    {
+      name: "veg~u_selected_analytic_server_report"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        find(
+          AnalyticsReports,
+          AnalyticsReports[].title = u_selected_analytics_report
+        )
+        '''
+    }
+    {
+      name: "veg~u_selected_analytics_report"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
     }
     {
       name: "veg~u_selected_base_environment"
@@ -346,6 +684,14 @@
       kind: "text"
     }
     {
+      name: "veg~u_selected_encroachment_key_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
       name: "veg~u_selected_encroachment_key_measurement"
       prominence: "normal"
       documentation: null
@@ -363,6 +709,22 @@
     }
     {
       name: "veg~u_selected_encroachment_volume"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_selected_gis_district"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_selected_gis_region"
       prominence: "normal"
       documentation: null
       visibility: "module"
@@ -392,6 +754,22 @@
         '''
     }
     {
+      name: "veg~u_selected_tree_zone"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
+      name: "veg~u_selected_tree_zone2"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "text"
+    }
+    {
       name: "veg~u_show_buffer_measurements"
       prominence: "normal"
       documentation: null
@@ -401,6 +779,14 @@
     }
     {
       name: "veg~u_show_buffer_volume"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "boolean"
+    }
+    {
+      name: "veg~u_show_encroachment_bodies"
       prominence: "normal"
       documentation: null
       visibility: "module"
@@ -432,6 +818,22 @@
       kind: "boolean"
     }
     {
+      name: "veg~u_show_fall_in_arcs"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "property"
+      kind: "boolean"
+    }
+    {
+      name: "veg~u_show_overstory_details"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "boolean"
+    }
+    {
       name: "veg~u_show_pc_for_only_gis_spans"
       prominence: "normal"
       documentation: null
@@ -441,6 +843,22 @@
     }
     {
       name: "veg~u_show_radial_buffer_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "boolean"
+    }
+    {
+      name: "veg~u_show_tree_zone_violations"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "property"
+      kind: "boolean"
+    }
+    {
+      name: "veg~u_show_tree_zones"
       prominence: "normal"
       documentation: null
       visibility: "module"
@@ -502,7 +920,15 @@
       visibility: "module"
       type: "property"
       kind: "real"
-      unit: "celsius"
+      unit: "fahrenheit"
+    }
+    {
+      name: "veg~u_tree_health_map"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: ""
     }
     {
       name: "veg~u_trees"
@@ -522,6 +948,76 @@
             )   
           )
         )
+        '''
+    }
+    {
+      name: "veg~u_trees_satellite"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        if(
+          len(model().dt_trees) > 0,
+          broadcast(
+            tree: model().dt_trees,
+            make_immutable_record(
+              "TreesSatellite",
+              tree: tree
+            )   
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_trimmed_feeders"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        dt_trimmed_feeders[].feeder_number&""
+        '''
+    }
+    {
+      name: "veg~u_veg_analytics_report_ench"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        find(
+          AnalyticsReports,
+          AnalyticsReports[].title = "Span Encroachment"
+        )
+        '''
+    }
+    {
+      name: "veg~u_veg_analytics_report_fir"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        find(
+          AnalyticsReports,
+          AnalyticsReports[].title = "Fall-in Risk"
+        )
+        '''
+    }
+    {
+      name: "veg~u_veg_analytics_report_fir_no_ench"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        find(AnalyticsReports, AnalyticsReports[].title = "Fall-in w/o Encroachment")
         '''
     }
     {
