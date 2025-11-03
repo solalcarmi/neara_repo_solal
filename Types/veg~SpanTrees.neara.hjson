@@ -1,0 +1,22 @@
+{
+  token: "veg~ct_SpanTrees"
+  is_custom_class: true
+  fields: [
+    {
+      name: "span"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: "index(model().Spans,-1)"
+    }
+    {
+      name: "tree"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: "index(model().dt_trees,-1)"
+    }
+  ]
+}

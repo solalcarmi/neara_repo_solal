@@ -1,0 +1,284 @@
+{
+  id: "2f12c0e8392ae2f56249c4cb"
+  key: "veg~Reports"
+  name_prefix: "vegValidation/"
+  variables: [
+    {
+      name: "MODEL"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "model"
+        }
+      }
+      value: "dRzpVTWEBYfX"
+      featured: true
+    }
+    {
+      name: "GIS"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dGk9tjGXsoqY"
+      featured: true
+    }
+    {
+      name: "TREE_SEG"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dx8AKBACcYsA"
+      featured: true
+    }
+    {
+      name: "POINT_CLOUD"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "point_cloud"
+        }
+      }
+      value: "dLkkKQbFAzGH"
+      featured: true
+    }
+    {
+      name: "BUSH_FIRE_POLY"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "di3zR8sXyOjM"
+      featured: true
+    }
+    {
+      name: "DELIV_BLOCKS"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dLrUcINNZs8b"
+      featured: true
+    }
+    {
+      name: "DEPOTS"
+      title: ""
+      type: {
+        kind: "dataset"
+        dataset: {
+          type: "geo_data"
+        }
+      }
+      value: "dt1By7PgVM1L"
+      featured: true
+    }
+    {
+      name: "BLOCK"
+      title: ""
+      type: {
+        kind: "text"
+        text: {}
+      }
+      value: "block15"
+      featured: true
+    }
+    {
+      name: "VERSION"
+      title: ""
+      type: {
+        kind: "text"
+        text: {}
+      }
+      value: "0"
+      featured: true
+    }
+    {
+      name: "REPORTS"
+      title: ""
+      type: {
+        kind: "text"
+        text: {}
+      }
+      value:
+        '''
+        {       "reportName": "veg~Vegetation encroachments (all) [Table 10]"     }
+        '''
+      featured: true
+    }
+  ]
+  stages: [
+    {
+      action: "process"
+      title: "Validation Report"
+      explicit_dataset_id: ""
+      match_by_name: true
+      dataset_name_suffix: "%BLOCK%_v%VERSION%"
+      dataset_type: "analytics"
+      text_config:
+        '''
+        {
+          "simulationType": "REPORT",
+          "templateDesignId": "%PROJECT_ID%",
+          "datasets": [
+            {
+              "datasetId": "%MODEL%",
+              "gridGeometrySource": true,
+              "gridDataSource": true,
+              "config": {
+                "type": "automod"
+              }
+            },
+            {
+              "datasetId": "%GIS%",
+              "gridGeometrySource": false,
+              "gridDataSource": true,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%DEPOTS%",
+              "gridGeometrySource": false,
+              "gridDataSource": true,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%DELIV_BLOCKS%",
+              "gridGeometrySource": false,
+              "gridDataSource": true,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%BUSH_FIRE_POLY%",
+              "gridGeometrySource": false,
+              "gridDataSource": true,
+              "config": {
+                "type": "gis"
+              }
+            },
+            {
+              "datasetId": "%POINT_CLOUD%",
+              "gridGeometrySource": false,
+              "gridDataSource": false,
+              "config": {
+                "type": "pointcloud",
+                "densities": {
+                  "ground": -1,
+                  "ground2": -1,
+                  "water": -1,
+                  "road": -1,
+                  "veg": 2,
+                  "building": 1,
+                  "fence": -1,
+                  "vehicle": -1,
+                  "smo_gnd": -1,
+                  "smo_rt": -1,
+                  "antenna_rt": -1,
+                  "overpass": -1,
+                  "electrical": -1,
+                  "railway": -1,
+                  "pipeline": -1,
+                  "infra": -1,
+                  "special": -1,
+                  "unclassified": -1,
+                  "noise": -1,
+                  "pole_p": -1,
+                  "pole_np": -1,
+                  "stays": -1,
+                  "tower": -1,
+                  "structure": -1,
+                  "cond": 2
+                }
+              }
+            }
+          ],
+          "geoGridConfig": {
+            "cellMinSize": 256,
+            "cellMaxSize": 256
+          },
+          "pointcloudDensities": {},
+          "geoDataLoadConfig": {
+            "coverCell": true,
+            "coverModel": true,
+            "coverGeoData": true
+          },
+          "pointCloudLoadConfig": {
+            "coverCell": true,
+            "coverModel": false,
+            "coverGeoData": false
+          },
+          "reports": [
+        %REPORTS%
+          ]
+        }
+        '''
+      dataset_key: ""
+      enabled: true
+      sync_source: ""
+      sync_destination: ""
+      instructions: ""
+      config: null
+      source_preset_id: null
+      shared_with: "super_admin"
+    }
+  ]
+  cell_filter: {
+    enabled: false
+    filter: {
+      type: "geometry"
+      geometry: {
+        geometries: [
+          {
+            type: "polygon"
+            polygon: {
+              coordinates: [
+                [
+                  [
+                    150.50475599815096
+                    -32.31993210600431
+                  ]
+                  [
+                    150.38501910221856
+                    -32.454938992040375
+                  ]
+                  [
+                    150.91236285221856
+                    -32.58000260664071
+                  ]
+                  [
+                    150.91236285221856
+                    -32.264695257019255
+                  ]
+                  [
+                    150.50475599815096
+                    -32.31993210600431
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+  type: "custom"
+}

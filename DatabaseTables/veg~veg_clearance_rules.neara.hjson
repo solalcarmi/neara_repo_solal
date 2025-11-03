@@ -1,0 +1,15 @@
+{
+  id: "692489a2c79a36786d2b5ea"
+  key: "veg~veg_clearance_rules"
+  token: "h"
+  type: "45e3edcb2ee481f1d9bf9184"
+  type_key: "veg~SetUpVegClearanceRules"
+  data:
+    '''
+    conductor_key,voltage_key,class_key,span_length_lower_limit,span_length_upper_limit,clearance_radial_ends,clearance_radial_middle,clearance_above,clearance_below,bushfire_factor,clearance_ends,clearance_middle
+    LvBare,Lv,Bare,0.00,1500.00,0.00,0.00,200.00,3.00,0.00,3.00,3.00
+    LvBare,Lv,Covered,0.00,1500.00,0.00,0.00,200.00,3.00,0.00,3.00,3.00
+    HvBare,HV,Bare,0.00,1500.00,0.00,0.00,200.00,4.00,0.00,4.00,4.00
+    HvBare,HV,Covered,0.00,1500.00,0.00,0.00,200.00,4.00,0.00,4.00,4.00
+    '''
+}

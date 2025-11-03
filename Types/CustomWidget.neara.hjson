@@ -1,0 +1,220 @@
+{
+  token: "CustomWidget"
+  is_custom_class: false
+  fields: [
+    {
+      name: "veg~u_custom_env"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Custom Environment",
+          ui_properties_panel(key_column_size: "small",
+            ui_properties_row( "Enable Custom Env", ui_input_switch(model(),"u_enable_custom_env")), 
+            ui_properties_row( "Wire Temperature", ui_input_slider(model(),"u_cust_env_temp_wire",min: unit_value(0,"celsius"),max: unit_value(180,"celsius"), step: unit_value(1,"deltaC"))),
+            ui_properties_row( "Wind Pressure", ui_input_slider(model(),"u_cust_env_wind_pressure",min: 0Pa,max: 1000Pa, step: 5Pa)),
+            ui_properties_row( "Wind Direction", ui_input_slider(model(),"u_cust_env_wind_direction",min: 0, max: 360, step: 1)),
+            ui_properties_row( "Show Wind", ui_input_check(model(),"u_show_wind_direction")),
+        
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_encroachment_diagram"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("",
+           ui_input_switch(model(),"u_show_encroachment_diagram",label: "Show encroachment diagram"),
+           if(model().u_show_encroachment_diagram,
+             ui_image(u_image_veg_encroach_diagram, width:500, height:500)
+          ),
+        )
+        '''
+    }
+    {
+      name: "veg~u_encroachment_measurements"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Encroachment Measurements",
+          ui_properties_panel(key_column_size: "medium",
+          
+          ui_properties_row("Only gis spans",ui_input_check(model(),"u_show_pc_for_only_gis_spans")),
+          ui_properties_row("Encroachment Measurements",ui_input_check(model(),"u_show_encroachment_measurements")), 
+          
+          if(
+           model().u_show_encroachment_measurements,
+           model().u_select_encroachment_key_measurement
+           ),
+          
+             ui_properties_row("Buffer Measurements",ui_input_check(model(),"u_show_buffer_measurements")) ,
+          
+          if(
+           model().u_show_buffer_measurements,
+           model().u_select_buffer_key_measurement
+           ),
+          
+           
+         )
+        )
+        '''
+    }
+    {
+      name: "veg~u_image_veg_encroach_diagram"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        make_image(
+          get_data_source_url(
+            data_source_id: "edsAiYh08IZCrb",
+            path: "/powercor_veg_defect_diagram.png"
+          ),
+          "Veg Encroach. Diamgram"
+        )
+        '''
+    }
+    {
+      name: "veg~u_point_cloud_colouring"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Point Cloud Colouring",
+         
+          ui_properties_panel(key_column_size: "medium",
+            ui_properties_row("Only gis spans",ui_input_check(model(),"u_show_pc_for_only_gis_spans")), 
+            ui_properties_row("Colour encroachment points",ui_input_check(model(),"u_show_veg_pc_colouring_encroachments")), 
+        
+           if(
+             model().u_show_veg_pc_colouring_encroachments,
+             model().u_select_encroachment_key_pc_colour
+             ),
+        
+               ui_properties_row("Colour buffer points",ui_input_check(model(),"u_show_veg_pc_colouring_buffer")) ,
+        
+           if(
+             model().u_show_veg_pc_colouring_buffer,
+             model().u_select_buffer_key_pc_colour
+             ),
+        
+          ),
+          "Unselected Vegetation Points",
+          ui_mixed(
+            ui_button("Show", do(model().u_point_cloud_layer_veg[].u_action_show)), " ",
+            ui_button("Hide", do(model().u_point_cloud_layer_veg[].u_action_hide), mode: "secondary")    
+            )
+        )
+        '''
+    }
+    {
+      name: "veg~u_rate_span"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Rate Span",
+          ui_properties_panel(key_column_size: "small",
+            ui_properties_row( "Enable Rate Span", ui_input_switch(model(),"u_enable_rate_span")), 
+            ui_properties_row( "Base Environment", model().u_select_base_environment),
+            ui_properties_row( "Max Wind", ui_input_slider(model(),"u_max_wind_pressure",min: 0Pa, max: 1500Pa, step: 50Pa)),
+            ui_properties_row( "Veg Distance Threshold", ui_input_slider(model(),"u_rate_span_veg_dist",min: 0cm, max: 100cm, step: 0.5cm)), 
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_selected_span_details"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Span Details",
+          if(  
+            len(model().u_selected_spans) <> 1,
+            ui_panel("","Select single span to view details"),
+            
+            model().u_selected_span.u_ui_span_clearance_details
+        
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_user_panel"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        ui_tabs(
+            ui_tab("Veg Encroachments",
+            ui_panel("",
+              u_point_cloud_colouring,
+              u_encroachment_measurements,
+              u_selected_span_details,
+              u_encroachment_diagram,
+            )),
+              ui_tab("Veg Engineering",
+                u_user_panel_eng
+              
+              
+            
+          )
+        )
+        '''
+    }
+    {
+      name: "veg~u_user_panel_eng"
+      prominence: "normal"
+      documentation: null
+      visibility: "public"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("",
+          u_custom_env,
+          u_rate_span,
+          u_wind_sweep_body,
+        )
+        '''
+    }
+    {
+      name: "veg~u_wind_sweep_body"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        ui_panel("Sweep Body",
+          ui_properties_panel(key_column_size: "small",
+            ui_properties_row("Show Wind Sweep",ui_input_check(model(),"u_show_wind_sweep_body")),
+          
+            ui_properties_row("Temperature",ui_input_slider(model(),"u_temperature",min: unit_value(0,"celsius"),max: unit_value(150,"celsius"), step: unit_value(1,"deltaC"))),
+            ui_properties_row("Wind Pressure",ui_input_slider(model(),"u_wind_pressure",min: 0Pa,max: 1000Pa, step: 5Pa))
+          )
+        )
+        '''
+    }
+  ]
+}

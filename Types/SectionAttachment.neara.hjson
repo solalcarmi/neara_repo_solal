@@ -1,0 +1,14 @@
+{
+  token: "SectionAttachment"
+  is_custom_class: false
+  fields: [
+    {
+      name: "veg~u_max_cable_2d_dist_to_pole"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula: "max(CableAttachments[].u_2d_dist_to_pole)"
+    }
+  ]
+}

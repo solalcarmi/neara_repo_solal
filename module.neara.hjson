@@ -1,0 +1,14 @@
+{
+  id: "31131ee9d957f49be158f"
+  organization_module_ref: {
+    organization_module_id: "MCg6ee7IqbcQ"
+    organization_module_version_id: "Mos49MY6c67E"
+  }
+  title: "Veg Management"
+  key: "veg"
+  description: ""
+  lock: "locked"
+  language_enhancement_config: {
+    language_enhancements: []
+  }
+}

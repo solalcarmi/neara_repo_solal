@@ -1,0 +1,34 @@
+{
+  token: "Pole"
+  is_custom_class: false
+  fields: [
+    {
+      name: "veg~u_viz_wind_direction"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        viz("arrow",
+            vec3(u_wind_direction_vector,(top_z)),
+            vec3(location,top_z),
+        )
+        '''
+    }
+    {
+      name: "veg~u_wind_direction_vector"
+      prominence: "normal"
+      documentation: null
+      visibility: "module"
+      type: "formula"
+      formula:
+        '''
+        vec2(
+          location.x + sin(model().u_cust_env_wind_direction_radians)*model().u_cust_env_wind_magnitude_factor*unit("m"),
+          location.y + cos(model().u_cust_env_wind_direction_radians)*model().u_cust_env_wind_magnitude_factor*unit("m"),
+        )
+        '''
+    }
+  ]
+}

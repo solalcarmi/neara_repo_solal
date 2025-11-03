@@ -1,0 +1,17 @@
+{
+  id: "f67ab63344f238f7526554"
+  key: "veg~encroachment_classification"
+  token: "i"
+  type: "e8853e597b87c93a72c04f"
+  type_key: "veg~SetUpDefectClassifications"
+  data:
+    '''
+    priority,encroachment_key,lower_limit,upper_limit,description,color,point_cloud_class,buffer_zone,buffer_increment
+    1,VP1,0.90,1.00,Enchroaching within the min veg clearance by 75% or more,#eb4034,50,False,0.00
+    2,VP2,0.70,0.90,Enchroaching within the min veg clearance between 50% & 75%,#f5a614,51,False,0.00
+    3,VP3,0.00,0.70,Enchroaching within the min veg clearance between 25% & 50%,#ddf731,52,False,0.00
+    4,Buffer1,0.00,0.00,Enchroaching within the min veg clearance by up to 25%,#12fffb,53,True,0.50
+    5,Buffer2,0.00,0.00,+0.5m from define encroachment zone,--,54,True,0.50
+    6,Buffer3,0.00,0.00,+1.0m from define encroachment zone,--,55,True,0.50
+    '''
+}

@@ -1,0 +1,325 @@
+{
+  name: "veg~trees"
+  fields: [
+    {
+      field_name: "Geometry"
+      field_alias: "geometry"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "SRID"
+      field_alias: "srid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "area"
+      field_alias: "area"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "average_veg_height"
+      field_alias: "average_veg_height"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "centroid_lat"
+      field_alias: "centroid_lat"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "centroid_lon"
+      field_alias: "centroid_lon"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "centroid_x"
+      field_alias: "centroid_x"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "centroid_y"
+      field_alias: "centroid_y"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "centroid_z"
+      field_alias: "centroid_z"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "circle_radius"
+      field_alias: "circle_radius"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "highest_point_lat"
+      field_alias: "highest_point_lat"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "highest_point_lon"
+      field_alias: "highest_point_lon"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "highest_point_x"
+      field_alias: "highest_point_x"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "highest_point_y"
+      field_alias: "highest_point_y"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "highest_point_z"
+      field_alias: "highest_point_z"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "max_veg_height"
+      field_alias: "max_veg_height"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "min_circle_radius"
+      field_alias: "min_circle_radius"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "min_circle_x"
+      field_alias: "min_circle_x"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "min_circle_y"
+      field_alias: "min_circle_y"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "oldest_gps_datetime"
+      field_alias: "oldest_gps_datetime"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "oldest_gps_time"
+      field_alias: "oldest_gps_time"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "trunk_lat"
+      field_alias: "trunk_lat"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "trunk_lon"
+      field_alias: "trunk_lon"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "trunk_top_height"
+      field_alias: "trunk_top_height"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "trunk_x"
+      field_alias: "trunk_x"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "trunk_y"
+      field_alias: "trunk_y"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "veg_item"
+      field_alias: "veg_item"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+  ]
+  source: {
+    type: "vector_data"
+    vector_data: {
+      layer_name: "trees"
+      dataset_id: ""
+      fetch_all: false
+    }
+  }
+}

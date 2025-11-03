@@ -1,0 +1,91 @@
+{
+  name: "veg~LBRA"
+  fields: [
+    {
+      field_name: "Geometry"
+      field_alias: "geometry"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "DB_NAME"
+      field_alias: "db_name"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "LAST_UPDAT"
+      field_alias: "last_updat"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "LGA_NAME"
+      field_alias: "lga_name"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "OBJECTID"
+      field_alias: "objectid"
+      data_type: {
+        type: "integer"
+        integer: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "RATING"
+      field_alias: "rating"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: ""
+    }
+    {
+      field_name: "Shape_Area"
+      field_alias: "shape_area"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+    {
+      field_name: "Shape_Leng"
+      field_alias: "shape_leng"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 2
+        }
+      }
+      description: ""
+    }
+  ]
+  source: {
+    type: "vector_data"
+    vector_data: {
+      layer_name: "LBRA"
+      dataset_id: ""
+      fetch_all: false
+    }
+  }
+}
